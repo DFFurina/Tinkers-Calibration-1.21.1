@@ -13,7 +13,9 @@ jobs:
           distribution: temurin
           java-version: 21
       - name: Build
-        run: ./gradlew build --no-daemon
+        run: |
+          chmod +x gradlew
+          ./gradlew build --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: mod-jar
