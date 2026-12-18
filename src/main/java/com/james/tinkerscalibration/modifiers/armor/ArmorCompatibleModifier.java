@@ -25,7 +25,6 @@ import slimeknights.tconstruct.library.utils.Util;
 
 import javax.annotation.Nullable;
 import java.util.List;
-import java.util.UUID;
 import java.util.function.BiConsumer;
 
 public class ArmorCompatibleModifier extends Modifier implements ToolStatsModifierHook, TooltipModifierHook, AttributesModifierHook {

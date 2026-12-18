@@ -51,7 +51,7 @@ public class VibratingModifier extends Modifier implements TooltipModifierHook, 
     }
 
     private static float getBonus(@Nullable LivingEntity living, RegistryObject<? extends TinkerEffect> effect, int level, float scale) {
-        // 25% boost per level at max; without an entity (e.g. creative search tooltips) there is no effect to read
+        // 满级时每级 25% 加成
         if (living == null) {
             return 0;
         }
@@ -61,7 +61,7 @@ public class VibratingModifier extends Modifier implements TooltipModifierHook, 
 
     @Override
     public void afterMeleeHit(IToolStackView tool, ModifierEntry modifier, ToolAttackContext context, float damageDealt) {
-        // 8 hits gets you to max, levels faster at higher levels
+        // 命中 8 次叠满，等级越高叠得越快
         if (!context.isExtraAttack() && context.isFullyCharged()) {
             LivingEntity attacker = context.getAttacker();
             int effectLevel = Math.min(7, Utils.vibratingEffect.get().getLevel(attacker) + 1);
@@ -121,7 +121,6 @@ public class VibratingModifier extends Modifier implements TooltipModifierHook, 
     @Override
     public void addTooltip(IToolStackView tool, ModifierEntry modifier, @Nullable Player player, List<Component> tooltip, slimeknights.mantle.client.TooltipKey tooltipKey, TooltipFlag tooltipFlag) {
         boolean harvest = tool.hasTag(TinkerTags.Items.HARVEST);
-        // player is null when the tooltip is built without an entity (creative search, recipe viewers)
         if (player != null && tooltipKey == TooltipKey.SHIFT && (harvest || tool.hasTag(TinkerTags.Items.RANGED))) {
             float bonus = getBonus(player, Utils.vibratingEffect, modifier.getLevel(), 8f);
             if (bonus > 0) {

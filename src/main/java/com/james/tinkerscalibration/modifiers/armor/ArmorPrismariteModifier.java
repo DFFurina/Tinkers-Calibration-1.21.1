@@ -7,10 +7,9 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
-import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
-import net.neoforged.neoforge.event.entity.living.LivingEvent;
 import slimeknights.tconstruct.TConstruct;
 import slimeknights.tconstruct.library.modifiers.Modifier;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
@@ -22,7 +21,6 @@ import slimeknights.tconstruct.library.tools.capability.TinkerDataCapability;
 import slimeknights.tconstruct.library.tools.context.EquipmentContext;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 
-import java.util.UUID;
 import java.util.function.BiConsumer;
 
 public class ArmorPrismariteModifier extends Modifier implements AttributesModifierHook {
@@ -39,13 +37,13 @@ public class ArmorPrismariteModifier extends Modifier implements AttributesModif
             EquipmentContext context = new EquipmentContext(living);
             if (context.hasModifiableArmor()) {
                 if (!living.getCommandSenderWorld().isClientSide) {
-                    living.getCapability(TinkerDataCapability.CAPABILITY).ifPresent((holder) -> {
+                    TinkerDataCapability.getOptional(living).ifPresent((holder) -> {
                         int levels = holder.get(WATER, 0);
                         if (levels > 0) {
                             if (living.hasEffect(MobEffects.REGENERATION) && living.getEffect(MobEffects.REGENERATION).getDuration() <= 100 || !living.hasEffect(MobEffects.REGENERATION)) {
                                 living.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 200));
                             }
-                            if (living.hasEffect(MobEffects.DIG_SLOWDOWN) && UpgradedNetheriteConfig.EnableElderGuardianDebuffImmune) {
+                            if (living.hasEffect(MobEffects.DIG_SLOWDOWN)) {
                                 living.removeEffect(MobEffects.DIG_SLOWDOWN);
                             }
                         }

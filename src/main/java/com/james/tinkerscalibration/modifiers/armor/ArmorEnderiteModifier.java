@@ -1,6 +1,5 @@
 package com.james.tinkerscalibration.modifiers.armor;
 
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundEvent;
@@ -14,7 +13,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
-import net.neoforged.neoforge.event.entity.living.LivingEvent;
 import slimeknights.tconstruct.TConstruct;
 import slimeknights.tconstruct.library.modifiers.Modifier;
 import slimeknights.tconstruct.library.modifiers.modules.technical.ArmorLevelModule;
@@ -45,7 +43,7 @@ public class ArmorEnderiteModifier extends Modifier {
             EquipmentContext context = new EquipmentContext(living);
             if (context.hasModifiableArmor()) {
                 if (!living.getCommandSenderWorld().isClientSide && living.isAlive()) {
-                    living.getCapability(TinkerDataCapability.CAPABILITY).ifPresent((holder) -> {
+                    TinkerDataCapability.getOptional(living).ifPresent((holder) -> {
                         int level = holder.get(ENDERITE, 0);
                         if (level > 0 && living instanceof Player player && !EntityDataUtil.hasEnderTeleportCooldown(player)){
                             Level world = player.getCommandSenderWorld();

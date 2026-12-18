@@ -29,7 +29,7 @@ public class HydrophilousModifier extends Modifier implements BreakSpeedModifier
         Player player = event.getEntity();
         if (player != null && player.isEyeInFluid(FluidTags.WATER)) {
             if (player.hasEffect(MobEffects.DIG_SLOWDOWN)) {
-                event.setNewSpeed(event.getNewSpeed()); //this part is done by mixin
+                event.setNewSpeed(event.getNewSpeed()); // 这一段由 mixin 处理
             } else if (EnchantmentHelper.getEnchantmentLevel(player.level().registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT).getHolderOrThrow(net.minecraft.world.item.enchantment.Enchantments.AQUA_AFFINITY), player) == 0) {
                 event.setNewSpeed(event.getNewSpeed() * 5);
             } else {

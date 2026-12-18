@@ -1,15 +1,12 @@
 package com.james.tinkerscalibration.modifiers.armor;
 
-
-import com.james.tinkerscalibration.TinkersCalibration;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
-import net.neoforged.bus.api.EventPriority;
 import slimeknights.tconstruct.TConstruct;
 import slimeknights.tconstruct.library.modifiers.Modifier;
 import slimeknights.tconstruct.library.modifiers.modules.technical.ArmorLevelModule;
@@ -17,7 +14,7 @@ import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.capability.TinkerDataCapability;
 
 public class ArmorWitherFlowModifier extends Modifier {
-    private static final TinkerDataCapability.TinkerDataKey<Integer> WITHER = TConstruct.createKey("retribution");
+    private static final TinkerDataCapability.TinkerDataKey<Integer> WITHER = TConstruct.createKey("wither_flow_armor");
 
     public ArmorWitherFlowModifier() {
         super();

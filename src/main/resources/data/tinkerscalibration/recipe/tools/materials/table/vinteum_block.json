@@ -1,15 +1,15 @@
 {
-    "neoforge:conditions":  [
-                                {
-                                    "type":  "neoforge:mod_loaded",
-                                    "modid":  "mna"
-                                }
-                            ],
-    "type":  "tconstruct:material",
-    "ingredient":  {
-                       "item":  "mna:vinteum_block"
-                   },
-    "value":  9,
-    "needed":  1,
-    "material":  "tinkerscalibration:vinteum"
+  "type": "tconstruct:material",
+  "neoforge:conditions": [
+    {
+      "modid": "mna",
+      "type": "neoforge:mod_loaded"
+    }
+  ],
+  "ingredient": {
+    "item": "mna:vinteum_block"
+  },
+  "value": 9,
+  "needed": 1,
+  "material": "tinkerscalibration:vinteum"
 }

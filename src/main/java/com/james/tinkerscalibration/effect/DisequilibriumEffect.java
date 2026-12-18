@@ -13,7 +13,8 @@ public class DisequilibriumEffect extends NoMilkEffect {
         super(MobEffectCategory.HARMFUL, 0x737173, true);
     }
 
-    public boolean isDurationEffectTick(int tick, int level) {
+    @Override
+    public boolean shouldApplyEffectTickThisTick(int tick, int level) {
         return tick % 2 == 0;
     }
 

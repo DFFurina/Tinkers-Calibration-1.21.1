@@ -38,7 +38,6 @@ public class ImpregnableModifier extends Modifier implements TooltipModifierHook
     }
 
     private static float getBonus(@Nullable LivingEntity living, RegistryObject<? extends TinkerEffect> effect, int level, float scale) {
-        // without an entity there is no effect to read (tool damage without a holder)
         if (living == null) {
             return 0;
         }
@@ -49,7 +48,7 @@ public class ImpregnableModifier extends Modifier implements TooltipModifierHook
     @Override
     public void afterBlockBreak(IToolStackView tool, ModifierEntry modifier, ToolHarvestContext context) {
         if (context.canHarvest() && context.isEffective() && !context.isAOE()) {
-            // 32 blocks gets you to max, effect is stronger at higher levels
+            // 挖 32 格叠满，等级越高效果越强
             LivingEntity living = context.getLiving();
             int effectLevel = Math.min(31, Utils.impregnableEffect.get().getLevel(living) + 1);
             Utils.impregnableEffect.get().apply(living, 160, effectLevel, true);
@@ -71,7 +70,7 @@ public class ImpregnableModifier extends Modifier implements TooltipModifierHook
     @Override
     public void onProjectileLaunch(IToolStackView tool, ModifierEntry modifier, LivingEntity shooter, Projectile projectile, @Nullable AbstractArrow arrow, ModDataNBT persistentData, boolean primary) {
         if (primary && (arrow == null || arrow.isCritArrow())) {
-            // 16 arrows gets you to max
+            // 16 箭叠满
             int effectLevel = Math.min(15, Utils.impregnableEffect.get().getLevel(shooter) + 1);
             Utils.impregnableEffect.get().apply(shooter, 5 * 20, effectLevel, true);
         }
@@ -85,7 +84,6 @@ public class ImpregnableModifier extends Modifier implements TooltipModifierHook
     @Override
     public void addTooltip(IToolStackView tool, ModifierEntry modifier, @Nullable Player player, List<Component> tooltip, slimeknights.mantle.client.TooltipKey tooltipKey, TooltipFlag tooltipFlag) {
         boolean harvest = tool.hasTag(TinkerTags.Items.HARVEST);
-        // player is null when the tooltip is built without an entity (creative search, recipe viewers)
         if (player != null && tooltipKey == TooltipKey.SHIFT && (harvest || tool.hasTag(TinkerTags.Items.RANGED))) {
             float bonus = getBonus(player, Utils.impregnableEffect, modifier.getLevel(), 6);
             if (bonus > 0) {

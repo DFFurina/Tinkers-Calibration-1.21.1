@@ -6,7 +6,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.phys.EntityHitResult;
-import slimeknights.tconstruct.TConstruct;
 import slimeknights.tconstruct.library.modifiers.Modifier;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
 import slimeknights.tconstruct.library.modifiers.ModifierHooks;
@@ -26,7 +25,7 @@ public class HeavyModifier extends Modifier implements MeleeHitModifierHook, Pro
     public void afterMeleeHit(IToolStackView tool, ModifierEntry modifier, ToolAttackContext context, float damageDealt) {
         LivingEntity target = context.getLivingTarget();
         if (target != null) {
-            target.addEffect(new MobEffectInstance((net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect>)(net.minecraft.core.Holder<?>)Utils.heavyEffect.getHolder(), 100, 0));
+            target.addEffect(new MobEffectInstance(Utils.heavyEffect.getHolderAs(), 100, 0));
         }
     }
     @Override
@@ -36,7 +35,7 @@ public class HeavyModifier extends Modifier implements MeleeHitModifierHook, Pro
     @Override
     public boolean onProjectileHitEntity(ModifierNBT modifiers, ModDataNBT persistentData, ModifierEntry modifier, Projectile projectile, EntityHitResult hit, @Nullable LivingEntity attacker, @Nullable LivingEntity target){
         if (target != null && attacker != null && (!(projectile instanceof AbstractArrow arrow) || arrow.isCritArrow())) {
-            target.addEffect(new MobEffectInstance((net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect>)(net.minecraft.core.Holder<?>)Utils.heavyEffect.getHolder(), 100, 0));
+            target.addEffect(new MobEffectInstance(Utils.heavyEffect.getHolderAs(), 100, 0));
         }
         return false;
     }

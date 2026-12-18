@@ -1,15 +1,15 @@
 {
-    "neoforge:conditions":  [
-                                {
-                                    "type":  "neoforge:mod_loaded",
-                                    "modid":  "blue_skies"
-                                }
-                            ],
-    "type":  "tconstruct:casting_basin",
-    "fluid":  {
-                  "amount":  810,
-                  "fluid":  "tinkerscalibration:moltenventium"
-              },
-    "result":  "blue_skies:ventium_block",
-    "cooling_time":  275
+  "type": "tconstruct:casting_basin",
+  "neoforge:conditions": [
+    {
+      "modid": "blue_skies",
+      "type": "neoforge:mod_loaded"
+    }
+  ],
+  "fluid": {
+    "fluid": "tinkerscalibration:moltenventium",
+    "amount": 810
+  },
+  "result": "blue_skies:ventium_block",
+  "cooling_time": 275
 }

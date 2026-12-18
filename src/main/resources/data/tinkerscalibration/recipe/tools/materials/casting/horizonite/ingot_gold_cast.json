@@ -1,18 +1,18 @@
 {
-    "neoforge:conditions":  [
-                                {
-                                    "type":  "neoforge:mod_loaded",
-                                    "modid":  "blue_skies"
-                                }
-                            ],
-    "type":  "tconstruct:casting_table",
-    "cast":  {
-                 "tag":  "tconstruct:casts/multi_use/ingot"
-             },
-    "fluid":  {
-                  "amount":  90,
-                  "fluid":  "tinkerscalibration:moltenhorizonite"
-              },
-    "result":  "blue_skies:horizonite_ingot",
-    "cooling_time":  100
+  "type": "tconstruct:casting_table",
+  "neoforge:conditions": [
+    {
+      "modid": "blue_skies",
+      "type": "neoforge:mod_loaded"
+    }
+  ],
+  "cast": {
+    "tag": "tconstruct:casts/multi_use/ingot"
+  },
+  "fluid": {
+    "fluid": "tinkerscalibration:moltenhorizonite",
+    "amount": 90
+  },
+  "result": "blue_skies:horizonite_ingot",
+  "cooling_time": 100
 }

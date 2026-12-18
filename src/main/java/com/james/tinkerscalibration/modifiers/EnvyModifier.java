@@ -53,11 +53,11 @@ public class EnvyModifier extends Modifier implements TooltipModifierHook, Attri
 
 
     private static MobEffectInstance makeSlownessEffect(int level) {
-        return new MobEffectInstance((net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect>)(net.minecraft.core.Holder<?>)Utils.envied.getHolder(), 40, Math.min(10, level));
+        return new MobEffectInstance(Utils.envied.getHolderAs(), 40, Math.min(10, level));
     }
 
     private static float getBonus(@Nullable LivingEntity living, RegistryObject<? extends TinkerEffect> effect, ModifierEntry modifier, float scale) {
-        // 25% boost per level at max; without an entity (e.g. creative search tooltips) there is no effect to read
+        // 满级时每级 25% 加成
         if (living == null) {
             return 0;
         }
@@ -120,7 +120,6 @@ public class EnvyModifier extends Modifier implements TooltipModifierHook, Attri
     }
     @Override
     public void addTooltip(IToolStackView tool, ModifierEntry modifier, @Nullable Player player, List<Component> tooltip, slimeknights.mantle.client.TooltipKey tooltipKey, TooltipFlag tooltipFlag) {
-        // player is null when the tooltip is built without an entity (creative search, recipe viewers)
         if (player != null && tooltipKey == TooltipKey.SHIFT && tool.hasTag(TinkerTags.Items.RANGED)) {
             TooltipModifierHook.addStatBoost(tool, modifier.getModifier(), ToolStats.VELOCITY, TinkerTags.Items.RANGED, getBonus(player, Utils.envyEffect, modifier, 16.0F), tooltip);
         }

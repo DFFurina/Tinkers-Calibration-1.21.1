@@ -29,7 +29,7 @@ public class TreeWallModifier extends DurabilityShieldModifier implements Invent
     @Nullable
     @Override
     public Boolean showDurabilityBar(IToolStackView tool, ModifierEntry modifier) {
-        // only show if we have any shield
+        // 只有还有护盾时才显示
         return getShield(tool) > 0 ? true : null;
     }
 

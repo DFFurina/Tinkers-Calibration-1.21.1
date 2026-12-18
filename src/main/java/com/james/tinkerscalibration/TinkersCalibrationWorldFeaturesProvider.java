@@ -1,17 +1,14 @@
 package com.james.tinkerscalibration;
 
 import com.james.tinkerscalibration.contents.TinkersCalibrationBlocks;
-import net.minecraft.core.HolderGetter;
-import net.minecraft.core.HolderSet;
 import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.tags.BiomeTags;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.util.valueproviders.IntProvider;
 import net.minecraft.util.valueproviders.UniformInt;
-import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.*;
@@ -24,10 +21,6 @@ import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvi
 import net.minecraft.world.level.levelgen.placement.*;
 import net.minecraft.world.level.levelgen.structure.templatesystem.BlockMatchTest;
 import net.minecraft.world.level.levelgen.structure.templatesystem.RuleTest;
-import net.neoforged.neoforge.common.world.BiomeModifier;
-// TODO: Fix ForgeBiomeModifiers API for NeoForge 1.21.1
-// import net.neoforged.neoforge.common.world.ForgeBiomeModifiers.AddFeaturesBiomeModifier;
-import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import slimeknights.tconstruct.common.registration.GeodeItemObject;
 
 import java.util.Arrays;
@@ -35,23 +28,18 @@ import java.util.List;
 import java.util.function.Supplier;
 
 import static com.james.tinkerscalibration.TinkersCalibrationWorldFeatures.*;
-import static net.minecraft.core.HolderSet.direct;
-import static slimeknights.tconstruct.world.TinkerWorld.placedLargeCobaltOre;
-import static slimeknights.tconstruct.world.TinkerWorld.spawnCobaltOre;
 
 public class TinkersCalibrationWorldFeaturesProvider{
     private TinkersCalibrationWorldFeaturesProvider() {
     }
 
-    /** Registers this provider with the data generator */
+    /** 把 placed feature 和 configured feature 注册进数据生成器 */
     public static void register(RegistrySetBuilder builder) {
         builder.add(Registries.PLACED_FEATURE, TinkersCalibrationWorldFeaturesProvider::registerPlacedFeatures);
         builder.add(Registries.CONFIGURED_FEATURE, TinkersCalibrationWorldFeaturesProvider::registerConfiguredFeatures);
-        // TODO: Fix BiomeModifiers registration for NeoForge 1.21.1
-        // builder.add(NeoForgeRegistries.Keys.BIOME_MODIFIERS, TinkersCalibrationWorldFeaturesProvider::registerBiomeModifiers);
     }
     private static void registerPlacedFeatures(BootstrapContext<PlacedFeature> context) {
-        // ores
+        // 矿石
         register(context, placedTitaniumOre, configuredTitaniumOre, CountPlacement.of(5), InSquarePlacement.spread(), HeightRangePlacement.uniform(VerticalAnchor.absolute(-20), VerticalAnchor.absolute(6)), BiomeFilter.biome());
         register(context, placedCorundumOre, configuredCorundumOre, CountPlacement.of(5), InSquarePlacement.spread(), HeightRangePlacement.uniform(VerticalAnchor.absolute(-20), VerticalAnchor.absolute(10)), BiomeFilter.biome());
         register(context, placedToniumOre, configuredToniumOre, CountPlacement.of(5), InSquarePlacement.spread(), HeightRangePlacement.uniform(VerticalAnchor.absolute(-20), VerticalAnchor.absolute(6)), BiomeFilter.biome());
@@ -64,8 +52,8 @@ public class TinkersCalibrationWorldFeaturesProvider{
         register(context, placedImmersedSilverOre, configuredImmersedSilverOre, CountPlacement.of(5), InSquarePlacement.spread(), HeightRangePlacement.uniform(VerticalAnchor.absolute(20), VerticalAnchor.absolute(40)), BiomeFilter.biome());
         register(context, placedHothiumOre, configuredHothiumOre, CountPlacement.of(5), InSquarePlacement.spread(), HeightRangePlacement.uniform(VerticalAnchor.absolute(10), VerticalAnchor.absolute(60)), BiomeFilter.biome());
 
-        // geodes
-        placeGeode(context, placedTopazGeode, configuredTopazGeode, RarityFilter.onAverageOnceEvery(128), HeightRangePlacement.uniform(VerticalAnchor.absolute(0),  VerticalAnchor.absolute(54)));
+        // 晶洞
+        placeGeode(context, placedTopazGeode, configuredTopazGeode, RarityFilter.onAverageOnceEvery(128), HeightRangePlacement.uniform(VerticalAnchor.aboveBottom(6),  VerticalAnchor.aboveBottom(54)));
         placeGeode(context, placedIcelandGeode,   configuredIcelandGeode,   RarityFilter.onAverageOnceEvery(128),  HeightRangePlacement.uniform(VerticalAnchor.absolute(0),    VerticalAnchor.absolute(54)));
     }
     private static void register(BootstrapContext<PlacedFeature> context, ResourceKey<PlacedFeature> key, ResourceKey<ConfiguredFeature<?,?>> configured, PlacementModifier... placement) {
@@ -74,7 +62,7 @@ public class TinkersCalibrationWorldFeaturesProvider{
 
     private static void registerConfiguredFeatures(BootstrapContext<ConfiguredFeature<?,?>> context) {
         configureGeode(context, configuredIcelandGeode, icelandGeode, BlockStateProvider.simple(Blocks.BLUE_ICE), BlockStateProvider.simple(Blocks.SNOW_BLOCK),
-                new GeodeLayerSettings(1.7D, 2.2D, 3.2D, 5.2D), new GeodeCrackSettings(0.95D, 2.0D, 2), UniformInt.of(6, 9), UniformInt.of(3, 4), UniformInt.of(1, 2), 16, 1);
+                new GeodeLayerSettings(1.5D, 2.0D, 3.0D, 4.5D), new GeodeCrackSettings(0.55D, 0.5D, 2), UniformInt.of(3, 4), ConstantInt.of(2), ConstantInt.of(1), 8, 3);
         configureGeode(context, configuredTopazGeode, topazGeode, BlockStateProvider.simple(Blocks.LIGHT_BLUE_TERRACOTTA), BlockStateProvider.simple(Blocks.GRANITE),
                 new GeodeLayerSettings(1.7D, 2.2D, 3.2D, 5.2D), new GeodeCrackSettings(0.95D, 2.0D, 2), UniformInt.of(6, 9), UniformInt.of(3, 4), UniformInt.of(1, 2), 16, 1);
         RuleTest netherrack = new BlockMatchTest(Blocks.NETHERRACK);
@@ -124,31 +112,7 @@ public class TinkersCalibrationWorldFeaturesProvider{
         register(context, configuredInertwitheriumOre, Feature.ORE, new OreConfiguration(stone, witheriumOre, 4));
     }
 
-    // TODO: Fix BiomeModifiers for NeoForge 1.21.1
-    /*
-    private static void registerBiomeModifiers(BootstrapContext<BiomeModifier> context) {
-        HolderGetter<Biome> biomes = context.lookup(Registries.BIOME);
-        HolderGetter<PlacedFeature> placed = context.lookup(Registries.PLACED_FEATURE);
-        HolderSet<Biome> overworld = biomes.getOrThrow(BiomeTags.IS_OVERWORLD);
-        HolderSet<Biome> nether = biomes.getOrThrow(BiomeTags.IS_NETHER);
-        context.register(spawnTitaniumOre, new AddFeaturesBiomeModifier(overworld, direct(placed.getOrThrow(placedTitaniumOre)), GenerationStep.Decoration.UNDERGROUND_DECORATION));
-        context.register(spawnHothiumOre, new AddFeaturesBiomeModifier(overworld, direct(placed.getOrThrow(placedHothiumOre)), GenerationStep.Decoration.UNDERGROUND_DECORATION));
-        context.register(spawnToniumOre, new AddFeaturesBiomeModifier(overworld, direct(placed.getOrThrow(placedToniumOre)), GenerationStep.Decoration.UNDERGROUND_DECORATION));
-        context.register(spawnMagigaOre, new AddFeaturesBiomeModifier(overworld, direct(placed.getOrThrow(placedMagigaOre)), GenerationStep.Decoration.UNDERGROUND_DECORATION));
-        context.register(spawnImmersedSilverOre, new AddFeaturesBiomeModifier(overworld, direct(placed.getOrThrow(placedImmersedSilverOre)), GenerationStep.Decoration.UNDERGROUND_DECORATION));
-        context.register(spawnStellariumOre, new AddFeaturesBiomeModifier(overworld, direct(placed.getOrThrow(placedStellariumOre)), GenerationStep.Decoration.UNDERGROUND_DECORATION));
-        context.register(spawnSpinelOre, new AddFeaturesBiomeModifier(overworld, direct(placed.getOrThrow(placedSpinelOre)), GenerationStep.Decoration.UNDERGROUND_DECORATION));
-        context.register(spawnTourmalineOre, new AddFeaturesBiomeModifier(overworld, direct(placed.getOrThrow(placedTourmalineOre)), GenerationStep.Decoration.UNDERGROUND_DECORATION));
-        context.register(spawnCorundumOre, new AddFeaturesBiomeModifier(overworld, direct(placed.getOrThrow(placedCorundumOre)), GenerationStep.Decoration.UNDERGROUND_DECORATION));
-        context.register(spawnVibratingOre, new AddFeaturesBiomeModifier(overworld, direct(placed.getOrThrow(placedVibratingOre)), GenerationStep.Decoration.UNDERGROUND_DECORATION));
-        context.register(spawnInertwitheriumOre, new AddFeaturesBiomeModifier(nether, direct(placed.getOrThrow(placedInertwitheriumOre)), GenerationStep.Decoration.UNDERGROUND_DECORATION));
-        context.register(spawnIcelandGeode, new AddFeaturesBiomeModifier(overworld, direct(placed.getOrThrow(placedIcelandGeode)), GenerationStep.Decoration.LOCAL_MODIFICATIONS));
-        context.register(spawnTopazGeode, new AddFeaturesBiomeModifier(overworld, direct(placed.getOrThrow(placedTopazGeode)), GenerationStep.Decoration.LOCAL_MODIFICATIONS));
-
-    }
-    */
-
-        private static void placeGeode(BootstrapContext<PlacedFeature> context, ResourceKey<PlacedFeature> key, ResourceKey<ConfiguredFeature<?,?>> configured, RarityFilter rarity, HeightRangePlacement height) {
+    private static void placeGeode(BootstrapContext<PlacedFeature> context, ResourceKey<PlacedFeature> key, ResourceKey<ConfiguredFeature<?,?>> configured, RarityFilter rarity, HeightRangePlacement height) {
         register(context, key, configured, rarity, InSquarePlacement.spread(), height, BiomeFilter.biome());
     }
     private static void configureGeode(BootstrapContext<ConfiguredFeature<?,?>> context, ResourceKey<ConfiguredFeature<?,?>> key, GeodeItemObject geode,
@@ -168,7 +132,7 @@ public class TinkersCalibrationWorldFeaturesProvider{
         context.register(key, new ConfiguredFeature<>(feature, config));
     }
 
-    /** Registers a configured feature */
+    /** 注册一个 configured feature */
     private static <FC extends FeatureConfiguration, F extends Feature<FC>> void register(BootstrapContext<ConfiguredFeature<?,?>> context, ResourceKey<ConfiguredFeature<?,?>> key, Supplier<F> feature, FC config) {
         register(context, key, feature.get(), config);
     }

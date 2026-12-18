@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "tinkerscalibration:prehnite_block"
+    }
+  ],
+  "result": {
+    "item": "tinkerscalibration:prehnite_crystal",
+    "count": 4
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:true"
+    }
+  ]
+}

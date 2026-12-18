@@ -4,6 +4,61 @@
 完整格式为 `1.21.1-<版本>`。1.20.1 及更早版本的更新记录请见上游仓库
 [TinkersCalibration](https://github.com/Jamesdsj/TinkersCalibration)。
 
+## 1.2.6a（NeoForge 1.21.1）
+
+### 🌍 世界生成
+- **修复晶洞完全不生成**：补上冰洲石/黄玉晶洞的 `configured_feature`、`placed_feature` 与 `neoforge/biome_modifier`（此前只有方块、模型和纹理，没有任何世界生成数据），冰洲石与黄玉现在会在寒冷群系/主世界正常生成
+- 逐一核对 11 个矿物的 biome modifier 与 placed/configured feature，全部对得上
+
+### 🧱 浇筑
+- **修复黑曜石大板、镐头等 head 类部件无法浇筑**：校准黑曜石改用独占流体 `tinkerscalibration:moltenobsidian`（含纹理、桶、流体标签与熔化配方），不再与 TiC 本体 `tconstruct:molten_obsidian` 抢同一条 `material_fluid`，大整合包里也不会再被本体配方顶掉
+- 新增 `obsidian_shard`（黑曜石碎片）：1 黑曜石 → 4 碎片、4 碎片 → 1 黑曜石，碎片熔成 250mB 熔融黑曜石（1 块黑曜石 = 1000mB，与本体一致）。熔炼输入换成独占物品，避开同一物品两条熔化配方的竞争
+- 删除 `data/tconstruct` 下无效的黑曜石 stats 覆盖（`MergingJsonDataLoader` 是合并语义，`{"stats": {}}` 不会清空本体数据）
+
+### 📖 大百科
+- 内置「可制作强化」标签：`mossmending`、`overshield`、`necroticrewrite`、`defense_respawn`、`scute` 现在会自动出现在《工匠大百科》对应章节，不再需要玩家额外装数据包
+- 补上缺失的 `data/tinkerscalibration/tinkering/modifiers/overshield.json`
+- 修正 `modifier_icons.json` 里 `mossy_mending` 的 id 拼写（真实 id 是 `mossmending`）
+
+### 🔧 修复
+- **护盾 HUD 不显示**：`OvershieldHud` 只有渲染方法没有注册，改由 `RegisterGuiLayersEvent` 挂到生命值层之上
+- **暮色森林护甲强化注册时机错误**：`InitT` 原本在 `FMLCommonSetupEvent` 里调用，此时 `DeferredRegister` 早已过期（装了暮色森林会直接抛 `Cannot register new entries to DeferredRegister`），移到构造期并保留 mod 加载判断
+- **三个状态效果周期回调改名没跟上**：`isDurationEffectTick` → `shouldApplyEffectTickThisTick`（1.20.5 起），此前「失衡」「涡旋」「沉重」的定时逻辑完全没有生效
+- `ArmorIncandescentModifier` 的受伤类型从 `magic` 改回 `onFire`（移植时改错，会影响抗火与免疫判定）
+
+### 🧹 清理
+- 清掉 126 个带 UTF-8 BOM 的资源 JSON（Minecraft 的 JSON 解析不跳过 BOM，这些文件此前会被静默忽略）
+- 删除 `tiers/` 下两个引用 ProjectE、且全仓库没有任何引用的死类（1.21 已移除 `TierSortingRegistry`）
+- 去掉一批英文解释性注释、未使用 import 与 AI 风格的占位代码，注释统一为中文
+
+### 🔄 同步上游 1.2.2（1.20.1-1.2.2-hotfix1）
+- **新材料**：兔铁 / 蘑菇铁 / 甜菜铁（锭、粒、材料定义与统计、特质、铸造 / 熔炼 / 合成配方），共 6 个物品
+- **新方块**：魂金块（含物品、掉落表、合成与材料配方）
+- **新护甲强化**：回味、饱足、食疗，配合新增的 `PlayerEatMixin` 在进食时结算
+- **新效果**：回味（进食后持续恢复饱食度）
+- **资源同步**：从上游 jar 同步 290 个资源文件，包括按材料分目录的新纹理结构、34 个盔甲纹饰材料数据、新强化配方、复合材质配方、拆解配方
+- **语言**：中英各补 43 / 75 条词条
+- **剔除不支持的联动**：Blue Skies、Upgraded Netherite、Mana and Artifice 的 94 条配方与相关 Java 引用（这些模组没有 1.21.1 版本）
+
+### 🔧 再次修复
+- **6 个护甲强化用的 `TinkerDataCapability.CAPABILITY` 在 1.21 已不存在**（编译级错误），改用 `TinkerDataCapability.getOptional(entity)`
+- **三组护甲数据键重名**（`heavy`、`over_natural_armor`、`retribution`）会让三个强化互相污染等级，已各自拆开
+- 红物质 / 暗物质材料的 `mining_tier` 从 `minecraft:iron` 提升到 `minecraft:netherite`
+- 删除 4 处对 `UpgradedNetheriteConfig` 的引用（该模组没有 1.21 版本，原代码在真实 gradle 环境下根本无法编译）
+
+### 🎯 1.2.2 剩余内容补齐
+- **5 个投射物强化**：折跃（`end_speed`）、火成（`igneous_projectile`）、沉着力量（`patient_power`）、光伏（`photovoltaic_projectile`）、锐如玻璃（`sharp_like_glass_projectile`）
+- **3 个按维度生效的投射物强化**：流通（`circulation_projectile`，主世界加伤害、其它维度加速度）、炼狱（`purgatory_projectile`，下界加速度）、喜水（`hydrophilous_projectile`，水下持续加速）
+- **钻石耐久**（`diamond_damage`）：护盾容量为耐久一半，带独立耐久条
+- 上述强化的配方数据已从上游同步并转成 1.21 格式
+
+### ❌ 按 1.21 兼容性剔除（无对应模组版本）
+- 三个纹饰 mixin（`ArmorTrimRecipeMixin` / `TrimMixin` / `TooltipTrimMixin`）：全部依赖 `upgradedtrims` / `upgradedcore`，这两个模组没有 1.21.1 版本
+- `WarPickGlobalEvent`：战镐的左键联动，依赖旧版 Forge capability 写法
+- `ArrowDamageMixin`：需要精确改写 `AbstractArrow.onHitEntity` 的局部变量，写错会直接影响所有弹射物伤害，未启用
+- `FilePackResources` + `gobber_trim` 内嵌资源包：1.21 需改用 `AddPackFindersEvent`，未做
+- `PartSwappingMixin`（部件替换后同步材料强化）：类已移植，但未加入 `mixins.json`，需要实机验证后再启用
+
 ## 1.2.5a（NeoForge 1.21.1）
 
 ### 🔧 兼容性修复

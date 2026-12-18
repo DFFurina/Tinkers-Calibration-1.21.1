@@ -1,7 +1,7 @@
 {
     "type":  "tconstruct:material_fluid",
     "fluid":  {
-                  "tag":  "tconstruct:molten_obsidian",
+                  "tag":  "tinkerscalibration:moltenobsidian",
                   "amount":  250
               },
     "temperature":  1000,

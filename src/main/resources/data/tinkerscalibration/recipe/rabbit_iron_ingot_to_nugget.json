@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "tinkerscalibration:rabbit_iron_ingot"
+    }
+  ],
+  "result": {
+    "item": "tinkerscalibration:rabbit_iron_nugget",
+    "count": 9
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:true"
+    }
+  ]
+}

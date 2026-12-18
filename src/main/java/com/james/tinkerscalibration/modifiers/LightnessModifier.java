@@ -31,7 +31,6 @@ import slimeknights.tconstruct.library.tools.stat.FloatToolStat;
 import slimeknights.tconstruct.library.tools.stat.ToolStats;
 
 import java.util.List;
-import java.util.UUID;
 import java.util.function.BiConsumer;
 
 public class LightnessModifier extends Modifier implements BreakSpeedModifierHook, TooltipModifierHook, ConditionalStatModifierHook, AttributesModifierHook, InventoryTickModifierHook {

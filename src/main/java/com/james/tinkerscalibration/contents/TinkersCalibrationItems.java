@@ -2,7 +2,9 @@ package com.james.tinkerscalibration.contents;
 
 import com.james.tinkerscalibration.TinkersCalibration;
 import com.james.tinkerscalibration.TinkersCalibrationToolDefinition;
+import com.james.tinkerscalibration.Utils;
 import com.james.tinkerscalibration.item.SpaghettiItem;
+import com.james.tinkerscalibration.library.DummyMaterialItem;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
@@ -41,12 +43,16 @@ public class TinkersCalibrationItems {
     private static final Item.Properties Item = new Item.Properties().stacksTo(64);
 
     public static RegistryObject<Item> fiberglass = RegistryObject.of(ITEMS.register("fiberglass", TinkersCalibrationItems::register));
+    public static RegistryObject<Item> obsidian_shard = RegistryObject.of(ITEMS.register("obsidian_shard", TinkersCalibrationItems::register));
     public static RegistryObject<Item> mangobberslime_ingot = RegistryObject.of(ITEMS.register("mangobberslime_ingot", TinkersCalibrationItems::register));
     public static RegistryObject<Item> lindsteel_ingot = RegistryObject.of(ITEMS.register("lindsteel_ingot", TinkersCalibrationItems::register));
     public static RegistryObject<Item> fazelle_ingot = RegistryObject.of(ITEMS.register("fazelle_ingot", TinkersCalibrationItems::register));
     public static RegistryObject<Item> titanium_ingot = RegistryObject.of(ITEMS.register("titanium_ingot", TinkersCalibrationItems::register));
     public static RegistryObject<Item> mandite_ingot = RegistryObject.of(ITEMS.register("mandite_ingot", TinkersCalibrationItems::register));
     public static RegistryObject<Item> soulgold_ingot = RegistryObject.of(ITEMS.register("soulgold_ingot", TinkersCalibrationItems::register));
+    public static RegistryObject<Item> mushroom_iron_ingot = RegistryObject.of(ITEMS.register("mushroom_iron_ingot", TinkersCalibrationItems::register));
+    public static RegistryObject<Item> rabbit_iron_ingot = RegistryObject.of(ITEMS.register("rabbit_iron_ingot", TinkersCalibrationItems::register));
+    public static RegistryObject<Item> beetroot_iron_ingot = RegistryObject.of(ITEMS.register("beetroot_iron_ingot", TinkersCalibrationItems::register));
     public static RegistryObject<Item> emperorslime_ingot = RegistryObject.of(ITEMS.register("emperorslime_ingot", TinkersCalibrationItems::register));
     public static RegistryObject<Item> jazz_ingot = RegistryObject.of(ITEMS.register("jazz_ingot", TinkersCalibrationItems::register));
     public static RegistryObject<Item> stellarium_ingot = RegistryObject.of(ITEMS.register("stellarium_ingot", TinkersCalibrationItems::register));
@@ -68,6 +74,7 @@ public class TinkersCalibrationItems {
     public static RegistryObject<Item> nitre = RegistryObject.of(ITEMS.register("nitre", TinkersCalibrationItems::register));
     public static RegistryObject<Item> spinel = RegistryObject.of(ITEMS.register("spinel", TinkersCalibrationItems::register));
     public static RegistryObject<Item> lizanite = RegistryObject.of(ITEMS.register("lizanite_crystal", TinkersCalibrationItems::register));
+    public static RegistryObject<Item> prehnite = RegistryObject.of(ITEMS.register("prehnite_crystal", TinkersCalibrationItems::register));
     public static RegistryObject<Item> tourmaline = RegistryObject.of(ITEMS.register("tourmaline", TinkersCalibrationItems::register));
     //public static RegistryObject<Item> moonstone = RegistryObject.of(ITEMS.register("moonstone", TinkersCalibrationItems::register));
     public static RegistryObject<Item> talcum = RegistryObject.of(ITEMS.register("talcum", TinkersCalibrationItems::register));
@@ -92,6 +99,9 @@ public class TinkersCalibrationItems {
     public static RegistryObject<Item> titanium_nugget = RegistryObject.of(ITEMS.register("titanium_nugget", TinkersCalibrationItems::register));
     public static RegistryObject<Item> mandite_nugget = RegistryObject.of(ITEMS.register("mandite_nugget", TinkersCalibrationItems::register));
     public static RegistryObject<Item> soulgold_nugget = RegistryObject.of(ITEMS.register("soulgold_nugget", TinkersCalibrationItems::register));
+    public static RegistryObject<Item> mushroom_iron_nugget = RegistryObject.of(ITEMS.register("mushroom_iron_nugget", TinkersCalibrationItems::register));
+    public static RegistryObject<Item> rabbit_iron_nugget = RegistryObject.of(ITEMS.register("rabbit_iron_nugget", TinkersCalibrationItems::register));
+    public static RegistryObject<Item> beetroot_iron_nugget = RegistryObject.of(ITEMS.register("beetroot_iron_nugget", TinkersCalibrationItems::register));
     public static RegistryObject<Item> emperorslime_nugget = RegistryObject.of(ITEMS.register("emperorslime_nugget", TinkersCalibrationItems::register));
     public static RegistryObject<Item> jazz_nugget = RegistryObject.of(ITEMS.register("jazz_nugget", TinkersCalibrationItems::register));
     public static RegistryObject<Item> moonsteel_nugget = RegistryObject.of(ITEMS.register("moonsteel_nugget", TinkersCalibrationItems::register));
@@ -112,6 +122,7 @@ public class TinkersCalibrationItems {
     public static RegistryObject<Item> moss_ball = RegistryObject.of(ITEMS.register("moss_ball", TinkersCalibrationItems::register));
     public static RegistryObject<Item> breashell = RegistryObject.of(ITEMS.register("breashell", TinkersCalibrationItems::register));
     public static RegistryObject<Item> emperorslime_block = RegistryObject.of(ITEMS.register("emperorslime_block", () -> registerItemBlock(TinkersCalibrationBlocks.emperorslime_block.get())));
+    public static RegistryObject<Item> soulgold_block = RegistryObject.of(ITEMS.register("soulgold_block", () -> registerItemBlock(TinkersCalibrationBlocks.soulgold_block.get())));
     public static RegistryObject<Item> lindsteel_block = RegistryObject.of(ITEMS.register("lindsteel_block", () -> registerItemBlock(TinkersCalibrationBlocks.lindsteel_block.get())));
     public static RegistryObject<Item> fazelle_block = RegistryObject.of(ITEMS.register("fazelle_block", () -> registerItemBlock(TinkersCalibrationBlocks.fazelle_block.get())));
     public static RegistryObject<Item> titanium_block = RegistryObject.of(ITEMS.register("titanium_block", () -> registerItemBlock(TinkersCalibrationBlocks.titanium_block.get())));
@@ -185,6 +196,12 @@ public class TinkersCalibrationItems {
     public static final RegistryObject<PartCastItem> bent_blade_sand_cast = RegistryObject.of(ITEMS.register("bent_blade_sand_cast", () -> new PartCastItem(CastItem, BENT_BLADE)));
     public static RegistryObject<Item> queens_slime_reinforcement = RegistryObject.of(ITEMS.register("queens_slime_reinforcement", TinkersCalibrationItems::register));
 
+    // 竹钢浇筑占位件，材料默认竹，浇筑后转成竹钢部件
+    public static final RegistryObject<DummyMaterialItem> boots_plating_dummy_bamboo = RegistryObject.of(ITEMS.register("boots_plating_dummy_bamboo", () -> new DummyMaterialItem(Item, Utils.bamboosteel)));
+    public static final RegistryObject<DummyMaterialItem> chestplate_plating_dummy_bamboo = RegistryObject.of(ITEMS.register("chestplate_plating_dummy_bamboo", () -> new DummyMaterialItem(Item, Utils.bamboosteel)));
+    public static final RegistryObject<DummyMaterialItem> helmet_plating_dummy_bamboo = RegistryObject.of(ITEMS.register("helmet_plating_dummy_bamboo", () -> new DummyMaterialItem(Item, Utils.bamboosteel)));
+    public static final RegistryObject<DummyMaterialItem> leggings_plating_dummy_bamboo = RegistryObject.of(ITEMS.register("leggings_plating_dummy_bamboo", () -> new DummyMaterialItem(Item, Utils.bamboosteel)));
+
     public static Item register() {
         return new Item(new Item.Properties());
     }
@@ -205,6 +222,9 @@ public class TinkersCalibrationItems {
         output.accept(titanium_ingot.get());
         output.accept(mandite_ingot.get());
         output.accept(soulgold_ingot.get());
+        output.accept(beetroot_iron_ingot.get());
+        output.accept(mushroom_iron_ingot.get());
+        output.accept(rabbit_iron_ingot.get());
         output.accept(emperorslime_ingot.get());
         output.accept(jazz_ingot.get());
         output.accept(stellarium_ingot.get());
@@ -225,6 +245,7 @@ public class TinkersCalibrationItems {
         output.accept(nitre.get());
         output.accept(spinel.get());
         output.accept(lizanite.get());
+        output.accept(prehnite.get());
         output.accept(tourmaline.get());
         output.accept(talcum.get());
         output.accept(vibrating_crystal.get());
@@ -247,6 +268,9 @@ public class TinkersCalibrationItems {
         output.accept(titanium_nugget.get());
         output.accept(mandite_nugget.get());
         output.accept(soulgold_nugget.get());
+        output.accept(beetroot_iron_nugget.get());
+        output.accept(mushroom_iron_nugget.get());
+        output.accept(rabbit_iron_nugget.get());
         output.accept(emperorslime_nugget.get());
         output.accept(jazz_nugget.get());
         output.accept(moonsteel_nugget.get());
@@ -266,6 +290,7 @@ public class TinkersCalibrationItems {
         output.accept(moss_ball.get());
         output.accept(breashell.get());
         output.accept(emperorslime_block.get());
+        output.accept(soulgold_block.get());
         output.accept(lindsteel_block.get());
         output.accept(fazelle_block.get());
         output.accept(titanium_block.get());
@@ -329,7 +354,12 @@ public class TinkersCalibrationItems {
         output.accept(bent_blade_red_sand_cast.get());
         output.accept(bent_blade_sand_cast.get());
         output.accept(queens_slime_reinforcement.get());
+        output.accept(boots_plating_dummy_bamboo.get());
+        output.accept(chestplate_plating_dummy_bamboo.get());
+        output.accept(helmet_plating_dummy_bamboo.get());
+        output.accept(leggings_plating_dummy_bamboo.get());
         output.accept(fiberglass.get());
+        output.accept(obsidian_shard.get());
     }
     private static void acceptTool(Consumer<ItemStack> output, Supplier<? extends IModifiable> tool) {
         ToolBuildHandler.addVariants(output, tool.get(), "");

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "XXX",
+    "XXX",
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "item": "tinkerscalibration:mushroom_iron_nugget"
+    }
+  },
+  "result": {
+    "item": "tinkerscalibration:mushroom_iron_ingot"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:true"
+    }
+  ]
+}

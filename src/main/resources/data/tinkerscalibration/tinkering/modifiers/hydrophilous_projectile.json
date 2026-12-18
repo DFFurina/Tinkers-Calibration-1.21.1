@@ -1,0 +1,12 @@
+{
+  "level_display": "tconstruct:default",
+  "modules": [
+    {
+      "type": "tconstruct:stat_boost",
+      "flat": 0.5,
+      "operation": "add",
+      "stat": "tconstruct:water_inertia"
+    }
+  ],
+  "tooltip_display": "always"
+}

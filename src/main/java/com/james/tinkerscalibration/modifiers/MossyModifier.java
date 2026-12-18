@@ -3,7 +3,6 @@ package com.james.tinkerscalibration.modifiers;
 import net.minecraft.core.Direction;
 import net.minecraft.tags.BlockTags;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
-import slimeknights.tconstruct.TConstruct;
 import slimeknights.tconstruct.library.modifiers.Modifier;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
 import slimeknights.tconstruct.library.modifiers.ModifierHooks;

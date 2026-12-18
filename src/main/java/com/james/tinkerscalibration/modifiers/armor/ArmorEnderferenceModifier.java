@@ -1,13 +1,12 @@
 package com.james.tinkerscalibration.modifiers.armor;
 
-
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
-import net.neoforged.bus.api.EventPriority;
 import slimeknights.tconstruct.TConstruct;
 import slimeknights.tconstruct.library.modifiers.Modifier;
 import slimeknights.tconstruct.library.modifiers.modules.technical.ArmorLevelModule;
@@ -16,7 +15,7 @@ import slimeknights.tconstruct.library.tools.capability.TinkerDataCapability;
 import slimeknights.tconstruct.tools.TinkerModifiers;
 
 public class ArmorEnderferenceModifier extends Modifier {
-    private static final TinkerDataCapability.TinkerDataKey<Integer> ENDERFERENCE = TConstruct.createKey("heavy");
+    private static final TinkerDataCapability.TinkerDataKey<Integer> ENDERFERENCE = TConstruct.createKey("enderference_armor");
 
     public ArmorEnderferenceModifier() {
         super();

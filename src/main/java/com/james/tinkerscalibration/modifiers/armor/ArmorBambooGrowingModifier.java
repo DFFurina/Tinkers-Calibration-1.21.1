@@ -2,13 +2,11 @@ package com.james.tinkerscalibration.modifiers.armor;
 
 import com.james.tinkerscalibration.TinkersCalibrationArmorModifiers;
 import com.james.tinkerscalibration.library.ToolRepairHelper;
-
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
-import net.neoforged.neoforge.event.entity.living.LivingEvent;
 import slimeknights.tconstruct.TConstruct;
 import slimeknights.tconstruct.library.modifiers.Modifier;
 import slimeknights.tconstruct.library.modifiers.modules.technical.ArmorLevelModule;
@@ -39,7 +37,7 @@ public class ArmorBambooGrowingModifier extends Modifier {
                         int level = holder.get(BAMBOO, 0);
                         if (level > 0) {
                             int bonus = getBonus(living);
-                            // 自动修复走兼容封装，避免 More Resilient Tinkers 将每 8 tick 一次的自动修复计入永久耐久损耗
+                            // 自动修复走兼容封装，不产生 More Resilient Tinkers 的修复磨损
                             if (context.getToolInSlot(EquipmentSlot.LEGS) instanceof ToolStack tool) {
                                 if (bonus > 0 && RANDOM.nextFloat() < tool.getModifierLevel(TinkersCalibrationArmorModifiers.bamboo_growing.get()) * 0.25f && !tool.isBroken()) {
                                     ToolRepairHelper.repair(tool, bonus);

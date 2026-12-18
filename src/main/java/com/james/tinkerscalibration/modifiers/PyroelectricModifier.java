@@ -10,7 +10,6 @@ import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.EntityHitResult;
-import slimeknights.tconstruct.TConstruct;
 import slimeknights.tconstruct.library.modifiers.Modifier;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
 import slimeknights.tconstruct.library.modifiers.ModifierHooks;
@@ -35,14 +34,14 @@ public class PyroelectricModifier extends Modifier implements MeleeHitModifierHo
         BlockPos pos = target.getOnPos();
         Level world = target.getCommandSenderWorld();
         float temp = world.getBiome(pos).value().getBaseTemperature();
-        if (target.isOnFire()) temp += 0.3f; // new flavor
+        if (target.isOnFire()) temp += 0.3f; // 着火时更热
 
         if (temp < 0.15) return;
 
         final float damage = temp * 3;
         int level = modifier.getLevel();
         List<Mob> list = world.getEntitiesOfClass(Mob.class, new AABB(target.getX() - 5 * level, target.getY() - 5 * level, target.getZ() - 5 * level, target.getX() + 5 * level, target.getY() + 5 * level, target.getZ() + 5 * level));
-        if (!world.isClientSide) // server - deal damage
+        if (!world.isClientSide) // 只在服务端结算伤害
         {
             for (Mob en : list) {
                 if (en == holder) continue;
@@ -62,14 +61,14 @@ public class PyroelectricModifier extends Modifier implements MeleeHitModifierHo
         BlockPos pos = target.getOnPos();
         Level world = target.getCommandSenderWorld();
         float temp = world.getBiome(pos).value().getBaseTemperature();
-        if (target.isOnFire()) temp += 0.3F; // new flavor
+        if (target.isOnFire()) temp += 0.3F; // 着火时更热
 
         if (temp < 0.15) return false;
 
         final float damage = temp * 0.5f;
         int level = modifier.getLevel();
-        List<Mob> list = world.getEntitiesOfClass(Mob.class, new AABB(target.getX() - 5 * level, target.getY() - 5 * level, target.getZ() - 5 * level, target.getX() + 5 * level, target.getX() + 5 * level, target.getX() + 5 * level));
-        if (!world.isClientSide && attacker != null) // server - deal damage
+        List<Mob> list = world.getEntitiesOfClass(Mob.class, new AABB(target.getX() - 5 * level, target.getY() - 5 * level, target.getZ() - 5 * level, target.getX() + 5 * level, target.getY() + 5 * level, target.getZ() + 5 * level));
+        if (!world.isClientSide && attacker != null) // 只在服务端结算伤害
         {
             for (Mob en : list) {
                 if (en == attacker) continue;

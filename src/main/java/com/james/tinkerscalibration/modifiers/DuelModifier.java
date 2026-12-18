@@ -1,14 +1,11 @@
 package com.james.tinkerscalibration.modifiers;
 
-import com.james.tinkerscalibration.Utils;
-import com.sun.jna.Memory;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.Brain;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.EntityHitResult;
@@ -92,13 +89,6 @@ public class DuelModifier extends Modifier implements MeleeHitModifierHook, Mele
 
     @Override
     public boolean onProjectileHitEntity(ModifierNBT modifiers, ModDataNBT persistentData, ModifierEntry modifier, Projectile projectile, EntityHitResult hit, @Nullable LivingEntity attacker, @Nullable LivingEntity target){
-        if(attacker instanceof Player player && projectile instanceof AbstractArrow arrow)
-        {
-            if(getAnger(player) <= 5)
-            {
-                // knockback modification removed - AbstractArrow API changed in 1.21.1
-            }
-        }
         return false;
     }
 }

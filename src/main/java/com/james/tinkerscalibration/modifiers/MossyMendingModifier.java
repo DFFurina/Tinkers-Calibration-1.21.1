@@ -2,6 +2,7 @@ package com.james.tinkerscalibration.modifiers;
 
 import com.james.tinkerscalibration.library.ToolRepairHelper;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -27,9 +28,8 @@ public class MossyMendingModifier extends Modifier implements InventoryTickModif
             ToolRepairHelper.repair(tool, modifier.getLevel() + 1);
 
             player.giveExperiencePoints(-1);
-            // the tool NBT lives in the CUSTOM_DATA component; repairing only mutates the tag in place,
-            // which vanilla container sync never detects, so re-set the component to sync the client
-            var tag = ItemStackUtil.getTag(stack);
+            // 修复只改了组件里的 tag 本身，容器不会同步，重设一次 CUSTOM_DATA 让客户端跟上
+            CompoundTag tag = ItemStackUtil.getTag(stack);
             if (tag != null) {
                 stack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
             }

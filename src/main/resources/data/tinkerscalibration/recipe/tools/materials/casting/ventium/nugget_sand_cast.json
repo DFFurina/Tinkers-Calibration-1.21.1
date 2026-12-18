@@ -1,18 +1,18 @@
 {
-    "neoforge:conditions":  [
-                                {
-                                    "type":  "neoforge:mod_loaded",
-                                    "modid":  "blue_skies"
-                                }
-                            ],
-    "type":  "tconstruct:casting_table",
-    "cast":  {
-                 "tag":  "tconstruct:casts/single_use/nugget"
-             },
-    "fluid":  {
-                  "amount":  10,
-                  "fluid":  "tinkerscalibration:moltenventium"
-              },
-    "result":  "blue_skies:ventium_nugget",
-    "cooling_time":  40
+  "type": "tconstruct:casting_table",
+  "neoforge:conditions": [
+    {
+      "modid": "blue_skies",
+      "type": "neoforge:mod_loaded"
+    }
+  ],
+  "cast": {
+    "tag": "tconstruct:casts/single_use/nugget"
+  },
+  "fluid": {
+    "fluid": "tinkerscalibration:moltenventium",
+    "amount": 10
+  },
+  "result": "blue_skies:ventium_nugget",
+  "cooling_time": 40
 }

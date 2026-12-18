@@ -1,18 +1,16 @@
 package com.james.tinkerscalibration.modifiers.armor;
 
-
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.neoforged.bus.api.Event;
 import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.tick.EntityTickEvent;
-import net.neoforged.neoforge.event.entity.living.LivingEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
-import net.neoforged.bus.api.Event;
+import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import slimeknights.tconstruct.TConstruct;
 import slimeknights.tconstruct.library.modifiers.Modifier;
 import slimeknights.tconstruct.library.modifiers.modules.technical.ArmorLevelModule;
@@ -37,10 +35,10 @@ public class ArmorFeatheriteModifier extends Modifier {
     }
     private static void onApplyEffect(MobEffectEvent event) {
         LivingEntity living = event.getEntity();
-        living.getCapability(TinkerDataCapability.CAPABILITY).ifPresent((holder) -> {
+        TinkerDataCapability.getOptional(living).ifPresent((holder) -> {
             int level = holder.get(FEATHER, 0);
             if (level > 0 && living instanceof ServerPlayer && event.getEffectInstance() != null) {
-                if (event.getEffectInstance().getEffect() == MobEffects.LEVITATION && UpgradedNetheriteConfig.EnableLevitationImmune) {
+                if (event.getEffectInstance().getEffect() == MobEffects.LEVITATION) {
                     event.setResult(Event.Result.DENY);
                     if (event.isCancelable()) {
                         event.setCanceled(true);
@@ -55,9 +53,9 @@ public class ArmorFeatheriteModifier extends Modifier {
             EquipmentContext context = new EquipmentContext(living);
             if (context.hasModifiableArmor()) {
                 if (living.isAlive()) {
-                    living.getCapability(TinkerDataCapability.CAPABILITY).ifPresent((holder) -> {
+                    TinkerDataCapability.getOptional(living).ifPresent((holder) -> {
                         int level = holder.get(FEATHER, 0);
-                        if (level > 0 && living instanceof Player player && UpgradedNetheriteConfig.EnableWaterLavaWalking)
+                        if (level > 0 && living instanceof Player player)
                         {
                             Level world = player.getCommandSenderWorld();
                             if(world.getFluidState(player.getOnPos()).is(FluidTags.LAVA) && !player.isCrouching()|| world.getFluidState(player.getOnPos()).is(FluidTags.WATER) && !player.isCrouching() && !player.isSwimming())
@@ -82,7 +80,7 @@ public class ArmorFeatheriteModifier extends Modifier {
 
     private static void onHurt(LivingDamageEvent.Pre event) {
         LivingEntity living = event.getEntity();
-        living.getCapability(TinkerDataCapability.CAPABILITY).ifPresent((holder) -> {
+        TinkerDataCapability.getOptional(living).ifPresent((holder) -> {
             int level = holder.get(FEATHER, 0);
             if(level > 0) {
                 if (event.getSource().isFall())

@@ -6,8 +6,6 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import slimeknights.tconstruct.TConstruct;
 import slimeknights.tconstruct.tools.modifiers.effect.NoMilkEffect;
 
-import javax.print.attribute.Attribute;
-
 public class EnviedEffect extends NoMilkEffect {
     private static final String SOURCE_KEY = TConstruct.prefix("envied");
     public static final String uuidMovementSpeed = "envied_movement_speed";

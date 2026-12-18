@@ -3,7 +3,6 @@ package com.james.tinkerscalibration.hud;
 import com.james.tinkerscalibration.TinkersCalibration;
 import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.systems.RenderSystem;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
@@ -75,7 +74,7 @@ public class RangedDrawHud {
                         if (!persistentData.contains(KEY_DRAWTIME, 3)) {
                             guiGraphics.blit(NO_CHARGE, x - 4, height / 2 - 4, 0, 0, 8, 8, 8, 8);
                         } else {
-                            // draw time is stored by the bow when drawing starts (ceil(20 / draw speed)), use it instead of recomputing
+                            // 拉弓时间由弓在开始蓄力时写入（ceil(20 / 拉弓速度)）
                             double total = persistentData.getInt(KEY_DRAWTIME);
                             int eta = (int) Math.max(0, Math.ceil(total - player.getTicksUsingItem()));
                             float charge = 1 - (float) (eta / total);
@@ -146,7 +145,6 @@ public class RangedDrawHud {
                         event.setCanceled(true);
                         GlStateManager._enableCull();
                         GlStateManager._depthMask(true);
-                        // restore the default gui render state, otherwise later gui layers (e.g. the hotbar) render washed out
                         RenderSystem.enableBlend();
                         RenderSystem.defaultBlendFunc();
                         RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f);

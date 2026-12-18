@@ -5,7 +5,15 @@ import com.james.tinkerscalibration.library.SpaghettiModifierRecipe;
 import com.james.tinkerscalibration.modifiers.*;
 import com.james.tinkerscalibration.modifiers.rewrite.NecroticModifierRewrite;
 import com.james.tinkerscalibration.modifiers.rewrite.TastyModifierRewrite;
-import net.minecraft.core.particles.ParticleType;
+import com.james.tinkerscalibration.modifiers.projectile.EndspeedModifier;
+import com.james.tinkerscalibration.modifiers.projectile.IgneousProjectileModifier;
+import com.james.tinkerscalibration.modifiers.projectile.PatientPowerModifier;
+import com.james.tinkerscalibration.modifiers.projectile.PhotovoltaicProjectileModifier;
+import com.james.tinkerscalibration.modifiers.projectile.SharpLikeGlassProjectileModifier;
+import com.james.tinkerscalibration.modifiers.projectile.CirculationProjectileModifier;
+import com.james.tinkerscalibration.modifiers.projectile.PurgatoryProjectileModifier;
+import com.james.tinkerscalibration.modifiers.projectile.HydrophilousProjectileModifier;
+import com.james.tinkerscalibration.modifiers.compat.DiamondDamageModifier;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffect;
@@ -29,20 +37,15 @@ import java.util.function.IntFunction;
 import java.util.function.Supplier;
 
 public class Utils {
-    public static final String MOD_ID = "tinkerscalibration";
-
     public static final SynchronizedDeferredRegister<RecipeSerializer<?>> RECIPE_SERIALIZERS =
             SynchronizedDeferredRegister.create(Registries.RECIPE_SERIALIZER, TinkersCalibration.MODID);
 
     public static ModifierDeferredRegister MODIFIERS = ModifierDeferredRegister.create(TinkersCalibration.MODID);
 
-    protected static final SynchronizedDeferredRegister<ParticleType<?>> PARTICLE_TYPES =
-            SynchronizedDeferredRegister.create(Registries.PARTICLE_TYPE, TinkersCalibration.MODID);
-
     protected static final EnumDeferredRegister<MobEffect> MOB_EFFECTS =
             new EnumDeferredRegister<>(Registries.MOB_EFFECT, TinkersCalibration.MODID);
 
-    // Material IDs
+    // 材料 ID
     public static final MaterialId fiberglass = createMaterial("fiberglass");
     public static final MaterialId obsidian = createMaterial("obsidian");
     public static final MaterialId netherbrick = createMaterial("nether_brick");
@@ -59,6 +62,9 @@ public class Utils {
     public static final MaterialId blazewood = createMaterial("blazewood");
     public static final MaterialId carminite = createMaterial("carminite");
     public static final MaterialId soulgold = createMaterial("soulgold");
+    public static final MaterialId rabbit_iron = createMaterial("rabbit_iron");
+    public static final MaterialId mushroom_iron = createMaterial("mushroom_iron");
+    public static final MaterialId beetroot_iron = createMaterial("beetroot_iron");
     public static final MaterialId andesitalloy = createMaterial("andesitalloy");
     public static final MaterialId cupronickel = createMaterial("cupronickel");
     public static final MaterialId redmatter = createMaterial("redmatter");
@@ -111,7 +117,7 @@ public class Utils {
     public static final MaterialId darkmatter = createMaterial("darkmatter");
     public static final MaterialId alumite = createMaterial("alumite");
 
-    // Mob Effects
+    // 状态效果
     private static final IntFunction<Supplier<TinkerEffect>> MARKER_EFFECT = color -> () -> new NoMilkEffect(MobEffectCategory.BENEFICIAL, color, true);
     public static RegistryObject<TinkerEffect> impregnableEffect = MOB_EFFECTS.register("impregnable", MARKER_EFFECT.apply(0xDADBD2));
     public static RegistryObject<TinkerEffect> bloodthirstyEffect = MOB_EFFECTS.register("bloodthirsty", BloodThirstyEffect::new);
@@ -130,8 +136,9 @@ public class Utils {
     public static RegistryObject<DashArmorEffect> dashArmorEffect = MOB_EFFECTS.register("dash_armor", DashArmorEffect::new);
     public static RegistryObject<BloodThirstyArmorEffect> bloodArmorEffect = MOB_EFFECTS.register("bloodthirsty_armor", BloodThirstyArmorEffect::new);
     public static RegistryObject<HeavyEffect> heavyEffect = MOB_EFFECTS.register("heavy", HeavyEffect::new);
+    public static RegistryObject<TinkerEffect> aftertasteEffect = MOB_EFFECTS.register("aftertaste", AfterTasteEffect::new);
 
-    // Modifiers
+    // 强化
     public static StaticModifier<Modifier> sharplikeglass = MODIFIERS.register("sharp_like_glass", SharpLikeGlassModifier::new);
     public static StaticModifier<Modifier> lightlikeglass = MODIFIERS.register("light_like_glass", LightLikeGlassModifier::new);
     public static StaticModifier<Modifier> fragilelikeglass = MODIFIERS.register("fragile_like_glass", FragileLikeGlassModifier::new);
@@ -242,6 +249,21 @@ public class Utils {
     public static StaticModifier<Modifier> spaghetti3 = MODIFIERS.register("spaghetti3", Spaghetti3Modifier::new);
     public static StaticModifier<Modifier> glisten = MODIFIERS.register("glisten", GlistenModifier::new);
     public static StaticModifier<Modifier> arbalist = MODIFIERS.register("arbalist", ArbalistModifier::new);
+    public static StaticModifier<Modifier> accumulate = MODIFIERS.register("accumulate", AccumulateModifier::new);
+    public static StaticModifier<Modifier> chimerite = MODIFIERS.register("chimerite", ChimeriteModifier::new);
+    public static StaticModifier<Modifier> treewall = MODIFIERS.register("treewall", TreeWallModifier::new);
+    public static StaticModifier<Modifier> sweetheart = MODIFIERS.register("sweetheart", SweetHeartModifier::new);
+    public static StaticModifier<Modifier> weatherbeaten = MODIFIERS.register("weatherbeaten", WeatherBeatenModifier::new);
+    public static StaticModifier<Modifier> grind = MODIFIERS.register("grind", GrindModifier::new);
+    public static StaticModifier<Modifier> endspeed = MODIFIERS.register("end_speed", EndspeedModifier::new);
+    public static StaticModifier<Modifier> patientpower = MODIFIERS.register("patient_power", PatientPowerModifier::new);
+    public static StaticModifier<Modifier> igneousproj = MODIFIERS.register("igneous_projectile", IgneousProjectileModifier::new);
+    public static StaticModifier<Modifier> sharplikeglassproj = MODIFIERS.register("sharp_like_glass_projectile", SharpLikeGlassProjectileModifier::new);
+    public static StaticModifier<Modifier> photovoltaicproj = MODIFIERS.register("photovoltaic_projectile", PhotovoltaicProjectileModifier::new);
+    public static StaticModifier<Modifier> circulationproj = MODIFIERS.register("circulation_projectile", CirculationProjectileModifier::new);
+    public static StaticModifier<Modifier> purgatoryproj = MODIFIERS.register("purgatory_projectile", PurgatoryProjectileModifier::new);
+    public static StaticModifier<Modifier> hydrophilousproj = MODIFIERS.register("hydrophilous_projectile", HydrophilousProjectileModifier::new);
+    public static StaticModifier<Modifier> diamond_damage = MODIFIERS.register("diamond_damage", DiamondDamageModifier::new);
 
     public static final RegistryObject<RecipeSerializer<SpaghettiModifierRecipe>> spaghettiSerializer;
 

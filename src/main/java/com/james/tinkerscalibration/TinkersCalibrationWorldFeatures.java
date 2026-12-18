@@ -1,20 +1,14 @@
 package com.james.tinkerscalibration;
 
-import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.placement.*;
-import net.minecraft.world.level.levelgen.structure.templatesystem.BlockMatchTest;
-import net.minecraft.world.level.levelgen.structure.templatesystem.RuleTest;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.neoforge.common.world.BiomeModifier;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import slimeknights.tconstruct.common.Sounds;
-import slimeknights.tconstruct.common.registration.BlockDeferredRegisterExtension;
 import slimeknights.tconstruct.common.registration.GeodeItemObject;
 
 
@@ -79,7 +73,7 @@ public class TinkersCalibrationWorldFeatures extends TinkersCalibrationModule{
 
     }
 
-    /** Calling this forces the static initializer to run, registering the geode blocks and items */
+    /** 触发静态初始化，注册晶洞方块和物品 */
     public static void preload() {
     }
 }

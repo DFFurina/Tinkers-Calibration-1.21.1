@@ -1,4 +1,3 @@
-
 package com.james.tinkerscalibration;
 
 import com.james.tinkerscalibration.modifiers.armor.*;
@@ -31,7 +30,6 @@ public class TinkersCalibrationArmorModifiers {
     public TinkersCalibrationArmorModifiers() {
     }
 
-    // Main armor modifiers
     public static StaticModifier<Modifier> sharp_like_glass = MODIFIERS.register("sharp_like_glass_armor", ArmorSharpLikeGlassModifier::new);
     public static StaticModifier<Modifier> overslime_army = MODIFIERS.register("overslime_army_armor", ArmorOverslimeArmyModifier::new);
     public static StaticModifier<Modifier> impregnable = MODIFIERS.register("impregnable_armor", ArmorImpregnableModifier::new);
@@ -44,6 +42,9 @@ public class TinkersCalibrationArmorModifiers {
     public static StaticModifier<Modifier> switching = MODIFIERS.register("switching_armor", ArmorSwitchingModifier::new);
     public static StaticModifier<Modifier> blowing = MODIFIERS.register("blowing_armor", ArmorBlowingModifier::new);
     public static StaticModifier<Modifier> extreme_freezing = MODIFIERS.register("extreme_freezing_armor", ArmorExtremeFreezingModifier::new);
+    public static StaticModifier<Modifier> satiation = MODIFIERS.register("satiation_armor", ArmorSatiationModifier::new);
+    public static StaticModifier<Modifier> food_therapy = MODIFIERS.register("food_therapy_armor", ArmorFoodTherapyModifier::new);
+    public static StaticModifier<Modifier> aftertaste = MODIFIERS.register("aftertaste_armor", ArmorAfterTasteModifier::new);
     public static StaticModifier<Modifier> respect = MODIFIERS.register("respect_armor", ArmorRespectModifier::new);
     public static StaticModifier<Modifier> dash = MODIFIERS.register("dash_armor", ArmorDashModifier::new);
     public static StaticModifier<Modifier> retribution = MODIFIERS.register("retribution_armor", ArmorRetributionModifier::new);
@@ -81,6 +82,6 @@ public class TinkersCalibrationArmorModifiers {
     public static StaticModifier<Modifier> dense = MODIFIERS.register("dense_armor", ArmorDenseModifier::new);
     public static StaticModifier<Modifier> extremespeed = MODIFIERS.register("extremespeed_armor", ArmorExtremeSpeedModifier::new);
 
-    // Twilight Forest armor modifiers (registered when Twilight Forest is loaded)
+    // 暮色森林盔甲强化
     public static StaticModifier<Modifier> twilit = MODIFIERST.register("twilit_armor", ArmorTwilitModifier::new);
 }

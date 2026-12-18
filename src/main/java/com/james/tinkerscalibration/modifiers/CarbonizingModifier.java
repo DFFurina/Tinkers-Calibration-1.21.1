@@ -4,7 +4,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.neoforged.neoforge.common.Tags;
-import slimeknights.tconstruct.TConstruct;
 import slimeknights.tconstruct.library.modifiers.Modifier;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
 import slimeknights.tconstruct.library.modifiers.ModifierHooks;
@@ -27,7 +26,7 @@ public class CarbonizingModifier extends Modifier implements ProcessLootModifier
         float chance = modifier.getLevel() * 0.05f;
         while (iterator.hasNext()) {
             ItemStack stack = iterator.next();
-            if (stack.is(net.neoforged.neoforge.common.Tags.Items.STONES)) {
+            if (stack.is(Tags.Items.STONES)) {
                 if (chance >= 1.0f) {
                     generatedLoot.add(new ItemStack(Items.COAL));
                 } else {

@@ -6,8 +6,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LightLayer;
-import net.minecraft.world.phys.Vec3;
-import slimeknights.tconstruct.TConstruct;
 import slimeknights.tconstruct.library.modifiers.Modifier;
 import slimeknights.tconstruct.library.tools.context.ToolAttackContext;
 import slimeknights.tconstruct.library.tools.helper.ToolDamageUtil;
@@ -27,8 +25,8 @@ public class SunPowerModifier extends Modifier {
     @Override
     public int afterEntityHit(IToolStackView tool, int level, ToolAttackContext context, float damageDealt) {
         LivingEntity target = context.getLivingTarget();
-        if (target != null && damageDealt > 0 && target.getLevel().isDay() && target.getLevel().canSeeSky(target.getOnPos())) {
-            target.setSecondsOnFire(Math.round(target.getLevel().getBrightness(LightLayer.SKY, target.getOnPos()) * 0.3f));
+        if (target != null && damageDealt > 0 && target.level().isDay() && target.level().canSeeSky(target.getOnPos())) {
+            target.igniteForSeconds(Math.round(target.level().getBrightness(LightLayer.SKY, target.getOnPos()) * 0.3f));
             target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 30, 2));
         }
         return 0;

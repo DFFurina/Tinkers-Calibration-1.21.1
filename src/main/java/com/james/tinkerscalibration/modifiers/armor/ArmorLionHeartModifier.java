@@ -1,6 +1,5 @@
 package com.james.tinkerscalibration.modifiers.armor;
 
-
 import com.james.tinkerscalibration.Utils;
 import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.neoforge.common.NeoForge;

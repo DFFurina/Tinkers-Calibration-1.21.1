@@ -1,7 +1,5 @@
 package com.james.tinkerscalibration.modifiers;
 
-import com.james.tinkerscalibration.TinkersCalibration;
-import net.minecraft.resources.ResourceLocation;
 import slimeknights.tconstruct.common.TinkerTags;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
 import slimeknights.tconstruct.library.modifiers.ModifierHooks;
@@ -11,7 +9,6 @@ import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.SlotType;
 import slimeknights.tconstruct.library.tools.nbt.IModDataView;
 import slimeknights.tconstruct.library.tools.nbt.IToolContext;
-import slimeknights.tconstruct.library.tools.nbt.ModDataNBT;
 import slimeknights.tconstruct.library.tools.nbt.ToolDataNBT;
 
 public class GobberCurseNetherModifier extends NoLevelsModifier implements VolatileDataModifierHook{
@@ -19,8 +16,6 @@ public class GobberCurseNetherModifier extends NoLevelsModifier implements Volat
     protected void registerHooks(ModuleHookMap.Builder hookBuilder) {
         hookBuilder.addHook(this, ModifierHooks.VOLATILE_DATA);
     }
-
-    private final ResourceLocation KEY = ResourceLocation.fromNamespaceAndPath(TinkersCalibration.MODID, "gobber_curse");
 
     @Override
     public void addVolatileData(IToolContext context, ModifierEntry modifier, ToolDataNBT toolDataNBT) {

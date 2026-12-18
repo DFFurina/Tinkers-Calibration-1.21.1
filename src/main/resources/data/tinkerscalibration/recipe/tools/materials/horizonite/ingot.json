@@ -1,15 +1,15 @@
 {
-    "neoforge:conditions":  [
-                                {
-                                    "type":  "neoforge:mod_loaded",
-                                    "modid":  "blue_skies"
-                                }
-                            ],
-    "type":  "tconstruct:material",
-    "ingredient":  {
-                       "item":  "blue_skies:horizonite_ingot"
-                   },
-    "value":  1,
-    "needed":  1,
-    "material":  "tinkerscalibration:horizonite"
+  "type": "tconstruct:material",
+  "neoforge:conditions": [
+    {
+      "modid": "blue_skies",
+      "type": "neoforge:mod_loaded"
+    }
+  ],
+  "ingredient": {
+    "item": "blue_skies:horizonite_ingot"
+  },
+  "value": 1,
+  "needed": 1,
+  "material": "tinkerscalibration:horizonite"
 }

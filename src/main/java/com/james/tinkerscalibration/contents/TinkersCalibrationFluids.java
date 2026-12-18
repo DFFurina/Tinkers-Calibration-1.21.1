@@ -59,6 +59,7 @@ public class TinkersCalibrationFluids {
     public static final FlowingFluidObject<BaseFlowingFluid> moltendarkmatter = register("moltendarkmatter", 1400);
     public static final FlowingFluidObject<BaseFlowingFluid> moltenalumite = register("moltenalumite", 925);
     public static final FlowingFluidObject<BaseFlowingFluid> moltencorundum = register("moltencorundum", 925);
+    public static final FlowingFluidObject<BaseFlowingFluid> moltenobsidian = register("moltenobsidian", 1000, "fluid." + TinkersCalibration.MODID + ".moltenobsidian");
     public static final FlowingFluidObject<BaseFlowingFluid> moltenspinel = register("moltenspinel", 905);
     public static final FlowingFluidObject<BaseFlowingFluid> moltenvibratingcrystal = register("moltenvibratingcrystal", 785);
     public static final FlowingFluidObject<BaseFlowingFluid> moltenventium = register("moltenventium", 800);
@@ -83,6 +84,9 @@ public class TinkersCalibrationFluids {
                 .sound(SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY);
     }
     private static FlowingFluidObject<BaseFlowingFluid> register(String name, int temp) {
-        return FLUIDS.register(name).type(hot(name).temperature(temp).lightLevel(12)).block(MapColor.COLOR_RED, 12).bucket().flowing();
+        return register(name, temp, TConstruct.makeDescriptionId("fluid", name));
+    }
+    private static FlowingFluidObject<BaseFlowingFluid> register(String name, int temp, String descriptionId) {
+        return FLUIDS.register(name).type(hot(name).descriptionId(descriptionId).temperature(temp).lightLevel(12)).block(MapColor.COLOR_RED, 12).bucket().flowing();
     }
 }

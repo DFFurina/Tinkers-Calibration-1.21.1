@@ -10,7 +10,7 @@ import net.minecraft.world.level.storage.loot.LootContext;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingExperienceDropEvent;
-import net.neoforged.neoforge.event.level.BlockEvent;
+import net.neoforged.neoforge.event.level.BlockDropsEvent;
 import slimeknights.tconstruct.TConstruct;
 import slimeknights.tconstruct.library.modifiers.Modifier;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
@@ -44,16 +44,28 @@ public class BenthamismModifier extends Modifier implements ProcessLootModifierH
         return (int) (original * modifier);
     }
 
-    private void beforeBlockBreak(BlockEvent.BreakEvent event) {
-        // BlockEvent.BreakEvent no longer has experience methods in NeoForge 1.21.1
-        // Experience drop modification is no longer supported through this event
+    private void beforeBlockBreak(BlockDropsEvent event) {
+        if (event.getBreaker() instanceof Player player) {
+            int level = 0;
+            ToolStack tool = getHeldTool(player, InteractionHand.MAIN_HAND);
+            if (tool != null) {
+                level = tool.getModifierLevel(this);
+            }
+            tool = getHeldTool(player, EquipmentSlot.LEGS);
+            if (tool != null) {
+                level += tool.getModifierLevel(this);
+            }
+            if (level > 0) {
+                event.setDroppedExperience(boost(event.getDroppedExperience(), level));
+            }
+        }
     }
 
     private void onEntityKilled(LivingDeathEvent event) {
         DamageSource source = event.getSource();
         if (source != null && source.getDirectEntity() instanceof Projectile projectile) {
             ModifierNBT modifiers = EntityModifierCapability.getOrEmpty(projectile);
-            // it is very unlikely that we fire an arrow on a bow with no modifiers, if that ever happens though we will not be able to identify its our arrow
+            // 没装修饰符的弓射出的箭认不出来，正常情况下碰不到
             if (!modifiers.isEmpty()) {
                 TinkerDataCapability.getOptional(event.getEntity()).ifPresent(data -> data.put(BENTHAMISM, modifiers.getLevel(this.getId())));
             }

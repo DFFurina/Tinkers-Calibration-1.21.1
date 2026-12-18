@@ -1,15 +1,15 @@
 {
-    "type":  "tconstruct:casting_basin",
-    "fluid":  {
-                  "amount":  900,
-                  "fluid":  "tinkerscalibration:moltendiopside"
-              },
-    "result":  "blue_skies:diopside_block",
-    "cooling_time":  125,
-    "neoforge:conditions":  [
-                                {
-                                    "modid":  "blue_skies",
-                                    "type":  "neoforge:mod_loaded"
-                                }
-                            ]
+  "type": "tconstruct:casting_basin",
+  "neoforge:conditions": [
+    {
+      "modid": "blue_skies",
+      "type": "neoforge:mod_loaded"
+    }
+  ],
+  "fluid": {
+    "fluid": "tinkerscalibration:moltendiopside",
+    "amount": 900
+  },
+  "result": "blue_skies:diopside_block",
+  "cooling_time": 125
 }

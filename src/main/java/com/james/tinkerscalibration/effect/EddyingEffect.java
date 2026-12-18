@@ -10,7 +10,8 @@ public class EddyingEffect extends NoMilkEffect {
         super(MobEffectCategory.NEUTRAL, 0x3f516b, true);
     }
 
-    public boolean isDurationEffectTick(int tick, int level) {
+    @Override
+    public boolean shouldApplyEffectTickThisTick(int tick, int level) {
         return tick > 0;
     }
 

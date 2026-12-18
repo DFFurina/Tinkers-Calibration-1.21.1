@@ -1,19 +1,14 @@
 package com.james.tinkerscalibration.modifiers.armor;
 
-
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.phys.AABB;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.tick.EntityTickEvent;
-import net.neoforged.neoforge.event.entity.living.LivingEvent;
-import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.bus.api.EventPriority;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import slimeknights.tconstruct.TConstruct;
 import slimeknights.tconstruct.library.modifiers.Modifier;
 import slimeknights.tconstruct.library.modifiers.modules.technical.ArmorLevelModule;
@@ -22,7 +17,6 @@ import slimeknights.tconstruct.library.tools.capability.TinkerDataCapability;
 import slimeknights.tconstruct.library.tools.context.EquipmentContext;
 
 import java.util.List;
-import java.util.Random;
 
 public class ArmorIncandescentModifier extends Modifier {
     private static final TinkerDataCapability.TinkerDataKey<Integer> INCANDESCENT = TConstruct.createKey("incandescent_armor");
@@ -44,7 +38,7 @@ public class ArmorIncandescentModifier extends Modifier {
             int level = holder.get(INCANDESCENT, 0);
             if(level > 0 && attacker != null) {
                 attacker.setRemainingFireTicks((int) (event.getOriginalDamage()) * 20);
-                attacker.hurt(attacker.damageSources().magic(), event.getOriginalDamage() * 0.1f * level);
+                attacker.hurt(attacker.damageSources().onFire(), event.getOriginalDamage() * 0.1f * level);
             }
         });
     }

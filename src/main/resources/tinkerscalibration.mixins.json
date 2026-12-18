@@ -3,7 +3,8 @@
   "package": "com.james.tinkerscalibration.mixins",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "StationScreenMixin"
+    "StationScreenMixin",
+    "PlayerEatMixin"
   ],
   "minVersion": "0.8"
 }

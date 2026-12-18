@@ -5,7 +5,6 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.phys.EntityHitResult;
-import slimeknights.tconstruct.TConstruct;
 import slimeknights.tconstruct.library.modifiers.Modifier;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
 import slimeknights.tconstruct.library.modifiers.ModifierHooks;
@@ -29,14 +28,14 @@ public class LionheartModifier extends Modifier implements MeleeHitModifierHook,
         if (!context.getTarget().getCommandSenderWorld().isClientSide && damageDealt > 0) {
             LivingEntity holder = context.getAttacker();
             int effectLevel = Math.min(7, Utils.lionheartEffect.get().getLevel(holder) + 1);
-            holder.addEffect(new MobEffectInstance((net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect>)(net.minecraft.core.Holder<?>)Utils.lionheartEffect.getHolder(), 60 + 20 * modifier.getLevel(), effectLevel));
+            holder.addEffect(new MobEffectInstance(Utils.lionheartEffect.getHolderAs(), 60 + 20 * modifier.getLevel(), effectLevel));
         }
     }
 
     @Override
     public boolean onProjectileHitEntity(ModifierNBT modifiers, ModDataNBT persistentData, ModifierEntry modifier, Projectile projectile, EntityHitResult hit, @Nullable LivingEntity attacker, @Nullable LivingEntity target){
         if (target != null && !target.getCommandSenderWorld().isClientSide && attacker != null) {
-            attacker.addEffect(new MobEffectInstance((net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect>)(net.minecraft.core.Holder<?>)Utils.lionheartEffect.getHolder(), 60 + 20 * modifier.getLevel(), modifier.getLevel() - 1));
+            attacker.addEffect(new MobEffectInstance(Utils.lionheartEffect.getHolderAs(), 60 + 20 * modifier.getLevel(), modifier.getLevel() - 1));
         }
         return false;
     }

@@ -8,7 +8,7 @@
 - Mod ID：`tinkerscalibration`
 - 游戏版本：`Minecraft 1.21.1`
 - 模组加载器：`NeoForge`（`21.1.x`）
-- 当前模组版本：`1.2.5a`
+- 当前模组版本：`1.2.6a`
 - Java 版本：`JDK 21`
 - 作者：`James(dddddsj)`、`BeeNotSting`
 - 许可证：`MIT`

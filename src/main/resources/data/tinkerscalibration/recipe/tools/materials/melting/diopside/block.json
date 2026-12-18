@@ -1,18 +1,18 @@
 {
-    "neoforge:conditions":  [
-                                {
-                                    "type":  "neoforge:mod_loaded",
-                                    "modid":  "blue_skies"
-                                }
-                            ],
-    "type":  "tconstruct:melting",
-    "ingredient":  {
-                       "item":  "blue_skies:diopside_block"
-                   },
-    "result":  {
-                   "fluid":  "tinkerscalibration:moltendiopside",
-                   "amount":  900
-               },
-    "temperature":  900,
-    "time":  80
+  "type": "tconstruct:melting",
+  "neoforge:conditions": [
+    {
+      "modid": "blue_skies",
+      "type": "neoforge:mod_loaded"
+    }
+  ],
+  "ingredient": {
+    "item": "blue_skies:diopside_block"
+  },
+  "result": {
+    "fluid": "tinkerscalibration:moltendiopside",
+    "amount": 900
+  },
+  "temperature": 900,
+  "time": 80
 }

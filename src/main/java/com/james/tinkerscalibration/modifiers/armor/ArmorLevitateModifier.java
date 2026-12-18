@@ -1,13 +1,12 @@
 package com.james.tinkerscalibration.modifiers.armor;
 
-
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
-import net.neoforged.bus.api.EventPriority;
 import slimeknights.tconstruct.TConstruct;
 import slimeknights.tconstruct.library.modifiers.Modifier;
 import slimeknights.tconstruct.library.modifiers.modules.technical.ArmorLevelModule;
@@ -15,7 +14,7 @@ import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.capability.TinkerDataCapability;
 
 public class ArmorLevitateModifier extends Modifier {
-    private static final TinkerDataCapability.TinkerDataKey<Integer> LEVITATE = TConstruct.createKey("heavy");
+    private static final TinkerDataCapability.TinkerDataKey<Integer> LEVITATE = TConstruct.createKey("levitate_armor");
 
     public ArmorLevitateModifier() {
         super();

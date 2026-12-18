@@ -7,12 +7,10 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import slimeknights.tconstruct.TConstruct;
 import slimeknights.tconstruct.library.modifiers.Modifier;
 import slimeknights.tconstruct.library.tools.context.ToolAttackContext;
 import slimeknights.tconstruct.library.tools.helper.ToolDamageUtil;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
-import slimeknights.tconstruct.library.tools.nbt.ModDataNBT;
 
 import javax.annotation.Nonnull;
 
@@ -38,7 +36,7 @@ public class LavaDemonModifier extends Modifier {
             target.removeEffect(MobEffects.FIRE_RESISTANCE);
             target.hurt(DamageSource.LAVA, 5 * level);
             target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 160 * level));
-            target.setSecondsOnFire(8 * level);
+            target.igniteForSeconds(8 * level);
         }
         return 0;
     }

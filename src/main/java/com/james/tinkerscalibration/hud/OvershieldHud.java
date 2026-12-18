@@ -39,7 +39,6 @@ public class OvershieldHud {
                 int width = mc.getWindow().getGuiScaledWidth();
                 int height = mc.getWindow().getGuiScaledHeight();
                 x = width / 2;
-                //It's very rarely that the chestplate doesn't grant any armor value, so it's unlikely the hud will be too high.
                 for (int i = 0; i < 10; i++) {
                     guiGraphics.blit(EMPTY_SHIELD, x - 90 + (i * 8), height - 57, 0, 0, 7, 7, 7, 7);
                 }

@@ -1,7 +1,5 @@
 package com.james.tinkerscalibration.modifiers;
 
-import com.james.tinkerscalibration.TinkersCalibration;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffects;
@@ -13,7 +11,6 @@ import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
 import slimeknights.tconstruct.library.modifiers.ModifierHooks;
-import slimeknights.tconstruct.library.modifiers.hook.armor.DamageBlockModifierHook;
 import slimeknights.tconstruct.library.modifiers.hook.armor.ModifyDamageModifierHook;
 import slimeknights.tconstruct.library.modifiers.hook.display.DurabilityDisplayModifierHook;
 import slimeknights.tconstruct.library.modifiers.hook.interaction.InventoryTickModifierHook;
@@ -27,7 +24,6 @@ import slimeknights.tconstruct.tools.modifiers.slotless.OverslimeModifier;
 import javax.annotation.Nonnull;
 
 public class OvershieldModifier extends DurabilityShieldModifier implements InventoryTickModifierHook, DurabilityDisplayModifierHook, ModifyDamageModifierHook {
-    private final ResourceLocation KEY = ResourceLocation.fromNamespaceAndPath(TinkersCalibration.MODID, "overshield_cooldown");
     @Override
     public int getPriority() {
         return 1000;

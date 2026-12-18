@@ -21,12 +21,10 @@ import slimeknights.tconstruct.library.modifiers.ModifierEntry;
 import slimeknights.tconstruct.library.modifiers.ModifierHooks;
 import slimeknights.tconstruct.library.modifiers.hook.armor.OnAttackedModifierHook;
 import slimeknights.tconstruct.library.modifiers.hook.behavior.ProcessLootModifierHook;
-import slimeknights.tconstruct.library.modifiers.hook.combat.LootingModifierHook;
 import slimeknights.tconstruct.library.modifiers.hook.interaction.GeneralInteractionModifierHook;
 import slimeknights.tconstruct.library.modifiers.hook.interaction.InteractionSource;
 import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.context.EquipmentContext;
-import slimeknights.tconstruct.library.tools.context.LootingContext;
 import slimeknights.tconstruct.library.tools.helper.ModifierUtil;
 import slimeknights.tconstruct.library.tools.helper.ToolDamageUtil;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
@@ -51,7 +49,7 @@ public class TastyModifierRewrite extends Modifier implements GeneralInteraction
         return InteractionResult.PASS;
     }
 
-    /** Takes a nibble of the tool */
+    /** 咬一口工具 */
     private void eat(IToolStackView tool, ModifierEntry modifier, LivingEntity entity) {
         int level = modifier.intEffectiveLevel();
         if (level > 0 && entity instanceof Player player && player.canEat(false)) {
@@ -61,10 +59,8 @@ public class TastyModifierRewrite extends Modifier implements GeneralInteraction
             world.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.GENERIC_EAT, SoundSource.NEUTRAL, 1.0F, 1.0F + (world.random.nextFloat() - world.random.nextFloat()) * 0.4F);
             world.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.PLAYER_BURP, SoundSource.NEUTRAL, 0.5F, world.random.nextFloat() * 0.1F + 0.9F);
 
-            // 15 damage for a bite per level, does not process reinforced/overslime, your teeth are tough
-            if (ToolDamageUtil.directDamage(tool, 10 * level, player, player.getUseItem())) {
-                // broadcastBreakEvent removed in 1.21.1
-            }
+            // 每级咬一口掉 10 点耐久，不走加固与黏液覆层
+            ToolDamageUtil.directDamage(tool, 10 * level, player, player.getUseItem());
         }
     }
 
@@ -87,7 +83,7 @@ public class TastyModifierRewrite extends Modifier implements GeneralInteraction
 
     @Override
     public void onAttacked(IToolStackView tool, ModifierEntry modifier, EquipmentContext context, EquipmentSlot slotType, DamageSource source, float amount, boolean isDirectDamage) {
-        // 15% chance of working per level, doubled bonus on shields
+        // 每级 15% 触发，手持类槽位翻倍
         float level = modifier.getEffectiveLevel();
         if (slotType.getType() == EquipmentSlot.Type.HAND) {
             level *= 2;
@@ -99,19 +95,18 @@ public class TastyModifierRewrite extends Modifier implements GeneralInteraction
 
     @Override
     public void processLoot(IToolStackView tool, ModifierEntry modifier, List<ItemStack> generatedLoot, LootContext context) {
-        // if no damage source, probably not a mob
-        // otherwise blocks breaking (where THIS_ENTITY is the player) start dropping bacon
+        // 无伤害来源说明不是生物击杀，挖方块不掉培根
         if (!context.hasParam(LootContextParams.DAMAGE_SOURCE)) {
             return;
         }
 
-        // must have an entity
+        // 必须有实体
         Entity entity = context.getParamOrNull(LootContextParams.THIS_ENTITY);
         if (entity != null && entity.getType().is(TinkerTags.EntityTypes.BACON_PRODUCER)) {
-            // at tasty 1, 2, 3, and 4 its a 2%, 4.15%, 6.25%, 8% per level
-            int looting = 0; // Looting is handled by loot functions in 1.21.1
+            // tasty 1~4 级依次为 2%、4.15%、6.25%、8%
+            int looting = 0; // 1.21.1 的抢夺由战利品函数处理
             if (RANDOM.nextInt(48 / modifier.intEffectiveLevel()) <= looting) {
-                // bacon
+                // 培根
                 generatedLoot.add(new ItemStack(TinkerCommons.bacon));
             }
         }

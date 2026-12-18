@@ -1,15 +1,14 @@
 package com.james.tinkerscalibration.modifiers.armor;
 
-
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
-import net.neoforged.bus.api.EventPriority;
 import slimeknights.tconstruct.TConstruct;
 import slimeknights.tconstruct.library.modifiers.Modifier;
 import slimeknights.tconstruct.library.modifiers.modules.technical.ArmorLevelModule;
@@ -17,7 +16,7 @@ import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.capability.TinkerDataCapability;
 
 public class ArmorBlowingModifier extends Modifier {
-    private static final TinkerDataCapability.TinkerDataKey<Integer> BLOW = TConstruct.createKey("over_natural_armor");
+    private static final TinkerDataCapability.TinkerDataKey<Integer> BLOW = TConstruct.createKey("blowing_armor");
 
     public ArmorBlowingModifier() {
         super();

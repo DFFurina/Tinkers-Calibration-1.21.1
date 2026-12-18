@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "tinkerscalibration:item/witherium_nugget"
+    "layer0": "tinkerscalibration:item/materials/witherium/witherium_nugget"
   }
 }

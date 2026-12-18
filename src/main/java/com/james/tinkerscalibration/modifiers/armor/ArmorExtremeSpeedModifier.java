@@ -14,7 +14,6 @@ import slimeknights.tconstruct.library.modifiers.hook.behavior.ToolDamageModifie
 import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 
-import java.util.UUID;
 import java.util.function.BiConsumer;
 
 public class ArmorExtremeSpeedModifier extends Modifier implements AttributesModifierHook, ToolDamageModifierHook {

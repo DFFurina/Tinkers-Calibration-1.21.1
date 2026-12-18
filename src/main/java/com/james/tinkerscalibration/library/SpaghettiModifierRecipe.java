@@ -61,7 +61,7 @@ public class SpaghettiModifierRecipe implements ITinkerStationRecipe, IDisplayMo
     if (!inv.getTinkerableStack().is(TinkersCalibrationItems.SPAGHETTI.get())) {
       return false;
     }
-    // must find at least one slime, but multiple is fine, as is empty slots
+    // 至少放入一个材料即可，多格和空格都允许
     return IncrementalModifierRecipe.containsOnlyIngredient(inv, ingredient);
   }
 
@@ -137,7 +137,7 @@ public class SpaghettiModifierRecipe implements ITinkerStationRecipe, IDisplayMo
     return Utils.spaghettiSerializer.get();
   }
   private static final ModifierEntry RESULT = new ModifierEntry(Utils.spaghetti, 1);
-  /** Cache of input and output tools for display */
+  /** 展示用的输入/输出工具缓存 */
   private List<ItemStack> toolWithoutModifier, toolWithModifier = null;
 
   @Override

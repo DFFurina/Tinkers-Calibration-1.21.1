@@ -8,7 +8,6 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.Entity;
 import org.jetbrains.annotations.Nullable;
-import slimeknights.tconstruct.library.modifiers.fluid.entity.DamageFluidEffect;
 
 public class TinkersCalibrationDamageTypes {
 

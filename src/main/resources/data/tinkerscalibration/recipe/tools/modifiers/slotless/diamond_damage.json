@@ -1,0 +1,14 @@
+{
+  "type": "tconstruct:modifier",
+  "allow_crystal": true,
+  "inputs": [
+    {
+      "item": "minecraft:diamond"
+    }
+  ],
+  "level": 1,
+  "result": "tinkerscalibration:diamond_damage",
+  "tools": {
+    "tag": "tconstruct:modifiable/armor"
+  }
+}

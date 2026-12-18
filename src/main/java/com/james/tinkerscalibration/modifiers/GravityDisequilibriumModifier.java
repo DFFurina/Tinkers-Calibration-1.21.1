@@ -38,9 +38,9 @@ public class GravityDisequilibriumModifier extends Modifier implements BlockInte
             double range = 10 + level * 5;
             List<Mob> targets = entity.getCommandSenderWorld().getEntitiesOfClass(Mob.class, new AABB(x - range, y - range, z - range, x + range, y + range, z + range));
             for (Mob target : targets) {
-                target.addEffect(new MobEffectInstance((net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect>)(net.minecraft.core.Holder<?>)Utils.disequilibrium.getHolder(), 150 * level, level + 1));
+                target.addEffect(new MobEffectInstance(Utils.disequilibrium.getHolderAs(), 150 * level, level + 1));
                 target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 150 * level, level * 2));
-                if(!target.canBeAffected(new MobEffectInstance((net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect>)(net.minecraft.core.Holder<?>)Utils.disequilibrium.getHolder())))
+                if(!target.canBeAffected(new MobEffectInstance(Utils.disequilibrium.getHolderAs())))
                 {
                     Vec3 motion = target.getDeltaMovement();
                     if (!target.onGround()) {

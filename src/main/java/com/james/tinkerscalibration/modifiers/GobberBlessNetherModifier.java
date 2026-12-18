@@ -1,8 +1,5 @@
 package com.james.tinkerscalibration.modifiers;
 
-import com.james.tinkerscalibration.TinkersCalibration;
-import net.minecraft.resources.ResourceLocation;
-import slimeknights.tconstruct.TConstruct;
 import slimeknights.tconstruct.library.modifiers.Modifier;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
 import slimeknights.tconstruct.library.modifiers.ModifierHooks;

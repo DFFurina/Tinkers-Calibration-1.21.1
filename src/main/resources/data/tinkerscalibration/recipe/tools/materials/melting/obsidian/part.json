@@ -2,7 +2,7 @@
     "type":  "tconstruct:material_melting",
     "input":  "tinkerscalibration:obsidian",
     "result":  {
-                   "fluid":  "tconstruct:molten_obsidian",
+                   "fluid":  "tinkerscalibration:moltenobsidian",
                    "amount":  250
                },
     "temperature":  1000

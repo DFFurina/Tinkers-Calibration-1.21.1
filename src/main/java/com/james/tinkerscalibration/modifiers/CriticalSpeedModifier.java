@@ -11,7 +11,6 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import slimeknights.tconstruct.TConstruct;
 import slimeknights.tconstruct.library.modifiers.Modifier;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
 import slimeknights.tconstruct.library.modifiers.ModifierHooks;
@@ -25,7 +24,6 @@ import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 import slimeknights.tconstruct.library.tools.nbt.ModDataNBT;
 
 import javax.annotation.Nonnull;
-import java.util.UUID;
 import java.util.function.BiConsumer;
 
 public class CriticalSpeedModifier extends Modifier implements MeleeHitModifierHook, AttributesModifierHook, InventoryTickModifierHook, ModifierRemovalHook {
@@ -33,7 +31,7 @@ public class CriticalSpeedModifier extends Modifier implements MeleeHitModifierH
 
     @Override
     public void afterMeleeHit(IToolStackView tool, ModifierEntry modifier, ToolAttackContext context, float damageDealt) {
-        // 8 hits gets you to max, levels faster at higher levels
+        // 命中 8 次叠满，等级越高叠得越快
         if (!context.isExtraAttack() && context.isCritical()) {
             LivingEntity attacker = context.getAttacker();
             int effectLevel = Math.min(7, Utils.criticalspeedEffect.get().getLevel(attacker) + 1);

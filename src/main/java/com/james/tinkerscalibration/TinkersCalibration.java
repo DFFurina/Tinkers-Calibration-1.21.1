@@ -18,37 +18,24 @@ public class TinkersCalibration {
     public static final Logger LOGGER = LogUtils.getLogger();
     public static final String MODID = "tinkerscalibration";
 
-    // Store modEventBus for deferred registration (e.g. Twilight Forest integration)
-    private static IEventBus modEventBus;
-
     public TinkersCalibration(IEventBus modEventBus) {
-        TinkersCalibration.modEventBus = modEventBus;
-
         modEventBus.addListener(this::setup);
         modEventBus.addListener(this::clientSetup);
 
-        // Register blocks, items, fluids
         TinkersCalibrationFluids.FLUIDS.register(modEventBus);
         TinkersCalibrationBlocks.BLOCKS.register(modEventBus);
         TinkersCalibrationItems.ITEMS.register(modEventBus);
         TinkersCalibrationItems.CREATIVE_TABS.register(modEventBus);
-
-        // Register modifiers
         Utils.MODIFIERS.register(modEventBus);
-
-        // Register recipe serializers
         Utils.RECIPE_SERIALIZERS.register(modEventBus);
-
-        // Register mob effects
         Utils.MOB_EFFECTS.register(modEventBus);
-
-        // Register armor modifiers
         TinkersCalibrationArmorModifiers.Init(modEventBus);
-
-        // Initialize world gen registers
+        if (ModList.get().isLoaded("twilightforest")) {
+            TinkersCalibrationArmorModifiers.InitT(modEventBus);
+            LOGGER.info("Found Twilight Forest, armor integration initializing...");
+        }
         TinkersCalibrationModule.initRegisters(modEventBus);
 
-        // Check for Tinkers' Thinking
         if (ModList.get().isLoaded("tinkers_thinking")) {
             TinkersCalibrationLootModifiers.init(modEventBus);
             LOGGER.info("Found Tinkers' Thinking, spaghetti initializing...");
@@ -59,12 +46,6 @@ public class TinkersCalibration {
         boolean pe = ModList.get().isLoaded("projecte");
         if (pe) {
             LOGGER.info("Found ProjectE, integration initializing...");
-        }
-
-        boolean tw = ModList.get().isLoaded("twilightforest");
-        if (tw) {
-            TinkersCalibrationArmorModifiers.InitT(modEventBus);
-            LOGGER.info("Found Twilight Forest, armor integration initializing...");
         }
     }
 

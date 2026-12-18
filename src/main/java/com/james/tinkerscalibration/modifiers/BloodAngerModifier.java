@@ -5,17 +5,11 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import slimeknights.tconstruct.TConstruct;
 import slimeknights.tconstruct.library.modifiers.Modifier;
-import slimeknights.tconstruct.library.modifiers.ModifierEntry;
-import slimeknights.tconstruct.library.tools.helper.ToolDamageUtil;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
-import slimeknights.tconstruct.library.tools.stat.FloatToolStat;
 
 import javax.annotation.Nonnull;
 
-import static slimeknights.tconstruct.library.tools.stat.ToolStats.DRAW_SPEED;
-import static slimeknights.tconstruct.library.tools.stat.ToolStats.VELOCITY;
 
 public class BloodAngerModifier extends Modifier {
     /*@Override

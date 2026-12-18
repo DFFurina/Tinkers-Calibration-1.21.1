@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "tinkerscalibration:item/emperorslime_nugget"
+    "layer0": "tinkerscalibration:item/materials/emperorslime/emperorslime_nugget"
   }
 }

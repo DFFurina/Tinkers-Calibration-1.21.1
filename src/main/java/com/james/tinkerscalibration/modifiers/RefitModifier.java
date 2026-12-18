@@ -1,12 +1,8 @@
 package com.james.tinkerscalibration.modifiers;
 
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.Level;
-import slimeknights.tconstruct.library.modifiers.impl.DurabilityShieldModifier;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 
-import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 public class RefitModifier {
@@ -23,7 +19,7 @@ public class RefitModifier {
     @Nullable
     @Override
     public Boolean showDurabilityBar(IToolStackView tool, int level) {
-        // only show if we have any shield
+        // 只有还有护盾时才显示
         return getShield(tool) > 0 ? true : null;
     }
 

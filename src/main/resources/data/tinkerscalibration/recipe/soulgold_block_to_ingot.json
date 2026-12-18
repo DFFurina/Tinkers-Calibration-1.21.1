@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "tinkerscalibration:soulgold_block"
+    }
+  ],
+  "result": {
+    "item": "tinkerscalibration:soulgold_ingot",
+    "count": 9
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:true"
+    }
+  ]
+}

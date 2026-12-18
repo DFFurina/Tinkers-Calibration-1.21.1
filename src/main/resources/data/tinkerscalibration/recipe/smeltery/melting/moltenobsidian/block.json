@@ -1,0 +1,12 @@
+{
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "item": "tinkerscalibration:obsidian_shard"
+  },
+  "result": {
+    "amount": 250,
+    "fluid": "tinkerscalibration:moltenobsidian"
+  },
+  "temperature": 1000,
+  "time": 133
+}

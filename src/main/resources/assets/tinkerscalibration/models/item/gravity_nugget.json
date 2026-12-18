@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "tinkerscalibration:item/gravity_nugget"
+    "layer0": "tinkerscalibration:item/materials/gravity/gravity_nugget"
   }
 }

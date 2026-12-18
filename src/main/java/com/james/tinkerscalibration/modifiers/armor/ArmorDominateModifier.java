@@ -29,7 +29,6 @@ import slimeknights.tconstruct.library.utils.Util;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import java.util.List;
-import java.util.UUID;
 import java.util.function.BiConsumer;
 
 public class ArmorDominateModifier extends Modifier implements AttributesModifierHook, InventoryTickModifierHook, TooltipModifierHook, ModifierRemovalHook {
