@@ -2,6 +2,7 @@ package com.james.tinkerscalibration;
 
 import com.james.tinkerscalibration.effect.*;
 import com.james.tinkerscalibration.library.SpaghettiModifierRecipe;
+import com.james.tinkerscalibration.library.DiamondDamageModifierRecipe;
 import com.james.tinkerscalibration.modifiers.*;
 import com.james.tinkerscalibration.modifiers.rewrite.NecroticModifierRewrite;
 import com.james.tinkerscalibration.modifiers.rewrite.TastyModifierRewrite;
@@ -266,6 +267,7 @@ public class Utils {
     public static StaticModifier<Modifier> diamond_damage = MODIFIERS.register("diamond_damage", DiamondDamageModifier::new);
 
     public static final RegistryObject<RecipeSerializer<SpaghettiModifierRecipe>> spaghettiSerializer;
+    public static final RegistryObject<RecipeSerializer<DiamondDamageModifierRecipe>> diamondSerializer;
 
     public static final ModifierId ecological = id("ecological");
     public static final ModifierId scute = id("scute");
@@ -276,6 +278,8 @@ public class Utils {
     static {
         spaghettiSerializer = RECIPE_SERIALIZERS.register("spaghetti_modifier",
                 () -> LoadableRecipeSerializer.of(SpaghettiModifierRecipe.LOADER));
+        diamondSerializer = RECIPE_SERIALIZERS.register("diamond_damage_modifier",
+                () -> LoadableRecipeSerializer.of(DiamondDamageModifierRecipe.LOADER));
     }
 
     private static ModifierId id(String name) {

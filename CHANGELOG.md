@@ -4,6 +4,16 @@
 完整格式为 `1.21.1-<版本>`。1.20.1 及更早版本的更新记录请见上游仓库
 [TinkersCalibration](https://github.com/Jamesdsj/TinkersCalibration)。
 
+## 1.2.6b（NeoForge 1.21.1）
+
+### 🔧 修复
+- **钻石耐久（`tinkerscalibration:diamond_damage`）护盾恒为 0**：恢复 1.20.1 的自定义配方 `DiamondDamageModifierRecipe` 与序列化器 `tinkerscalibration:diamond_damage_modifier`
+  - 首次用钻石添加：需要 1 个空升级槽，同时附加原版 `tconstruct:diamond`，护盾初始化为最大耐久的 50%
+  - 再次用钻石：每颗最多恢复 390 点护盾，不超过上限；满护盾时不再消耗钻石
+  - 已有 1.2.6a 存档中已装该强化但缺少护盾键的护甲：首次 tick 自动补满并 clamp 到上限
+  - 移除强化时清理持久化护盾键
+- 同类排查：其余护盾类强化（Overshield 靠黏液覆层充能、TreeWall 靠 tick 增长、Falsite 未启用）无同类恒 0 问题；全量比对配方类型后只有 `diamond_damage_modifier` 一个自定义序列化器在移植时丢失，已补回
+
 ## 1.2.6a（NeoForge 1.21.1）
 
 ### 🌍 世界生成

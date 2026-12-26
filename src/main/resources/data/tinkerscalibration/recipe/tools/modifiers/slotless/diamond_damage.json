@@ -1,14 +1,10 @@
 {
-  "type": "tconstruct:modifier",
-  "allow_crystal": true,
-  "inputs": [
-    {
-      "item": "minecraft:diamond"
-    }
-  ],
-  "level": 1,
-  "result": "tinkerscalibration:diamond_damage",
+  "type": "tinkerscalibration:diamond_damage_modifier",
   "tools": {
     "tag": "tconstruct:modifiable/armor"
-  }
+  },
+  "ingredient": {
+    "item": "minecraft:diamond"
+  },
+  "restore_amount": 390
 }
